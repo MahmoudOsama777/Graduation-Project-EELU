@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Requests | Sakanak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/booking-requests-landlord/booking-requests-landlord.css" />
+</head>
+<body>
+
+  <header class="header-bar">
+    <div class="topbar">
+      <a href="#" class="back-link">← Back to my account</a>
+      <div class="breadcrumb"><span class="active">Booking requests</span> · Property dashboard</div>
+      <a href="#" class="logo">
+        <span class="logo-text">Sak<span>anak</span></span>
+        <span class="logo-icon"><img src="../../assets/images/logo.png" alt="Sakanak logo" /></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Incoming student booking requests 📩</h1>
+    <p class="page-sub">Review student requests and profiles, then accept to start the 48-hour test-payment window.</p>
+
+    <div id="requestsList"></div>
+    <p class="empty" id="emptyState">No pending booking requests right now.</p>
+  </main>
+
+  <footer class="footer footer-dark">© <span class="year">2026</span> Sakanak · Landlord Booking Requests Portal</footer>
+
+  <script src="../../js/common/common.js"></script>
+  <script>
+    // Sample data – replace with data from the backend API
+    const requests = [
+      {
+        id: 1,
+        name: "Ali Osama Ali",
+        major: "Computer Science",
+        university: "Cairo University (from Sheikh Zayed)",
+        duration: "6 full months",
+        moveIn: "1 September 2026",
+        property: "Premium apartment — Dokki",
+        status: "pending",
+      },
+    ];
+
+    const list = document.getElementById("requestsList");
+    const empty = document.getElementById("emptyState");
+
+    const initials = (name) => name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
+    const statusLabel = { pending: "Pending", accepted: "Accepted", rejected: "Rejected" };
+
+    function render() {
+      list.innerHTML = requests.map((r) => `
+        <article class="request-card" data-id="${r.id}">
+          <div class="request-head">
+            <span class="status-pill ${r.status}">Request status: ${statusLabel[r.status]}</span>
+            <div class="student">
+              <div>
+                <h3>Student: ${r.name}</h3>
+                <p>${r.major} • ${r.university}</p>
+              </div>
+              <div class="avatar">${initials(r.name)}</div>
+            </div>
+          </div>
+
+          <div class="details">
+            <div><span>Rental period</span><strong>${r.duration}</strong></div>
+            <div><span>Rental start date</span><strong>${r.moveIn}</strong></div>
+            <div><span>Requested property</span><strong>${r.property}</strong></div>
+          </div>
+
+          <div class="request-actions">
+            ${r.status === "pending" ? `
+              <div class="btn-group">
+                <button class="btn btn-sm btn-reject" data-action="reject">Reject ✕</button>
+                <button class="btn btn-sm btn-accept" data-action="accept">Accept ✓</button>
+              </div>` : `<div></div>`}
+            <p class="note">ℹ️ On acceptance, the student gets 48 hours to confirm the simulated payment and complete the booking.</p>
+          </div>
+        </article>
+      `).join("");
+      empty.style.display = requests.length ? "none" : "block";
+    }
+
+    list.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const id = Number(btn.closest(".request-card").dataset.id);
+      const req = requests.find((r) => r.id === id);
+      const action = btn.dataset.action;
+
+      if (action === "reject" && !confirm(`Reject the booking request from ${req.name}?`)) return;
+
+      // TODO: send the decision to the backend API
+      req.status = action === "accept" ? "accepted" : "rejected";
+      showToast(
+        action === "accept" ? "Request accepted — 48-hour payment window started" : "Request rejected",
+        action === "accept" ? "success" : "error"
+      );
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification Code | Sakanak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/verfication-code/style.css" />
+</head>
+<body class="bg-blue">
+
+  <header class="topbar">
+    <a href="#" class="back-link">← Back to Login</a>
+    <a href="#" class="logo">
+      <span class="logo-text">Sak<span>anak</span></span>
+      <span class="logo-icon"><img src="../../assets/images/logo.png" alt="Sakanak logo" /></span>
+    </a>
+  </header>
+
+  <main class="center-wrap">
+    <form class="card card-sm" id="otpForm" novalidate>
+      <div class="icon-badge">✉️</div>
+      <h1>Enter Verification Code</h1>
+      <p class="subtitle">We have sent a 4-digit verification code to your mobile number / email. Please enter it below.</p>
+
+      <div class="otp" id="otp">
+        <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="verifyBtn" disabled>Verify Code &amp; Continue</button>
+
+      <div class="resend">
+        <p>Didn't receive the code?</p>
+        <button type="button" class="link-primary" id="resendBtn">Resend Code</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">© <span class="year">2026</span> Sakanak · OTP Verification Portal</footer>
+
+  <script src="../../js/common/common.js"></script>
+  <script>
+    const otpBox = document.getElementById("otp");
+    const inputs = [...otpBox.querySelectorAll("input")];
+    const verifyBtn = document.getElementById("verifyBtn");
+    const resendBtn = document.getElementById("resendBtn");
+
+    const getCode = () => inputs.map((i) => i.value).join("");
+    const update = () => {
+      inputs.forEach((i) => i.classList.toggle("filled", i.value !== ""));
+      verifyBtn.disabled = getCode().length !== inputs.length;
+      otpBox.classList.remove("error");
+    };
+
+    inputs.forEach((input, idx) => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(-1);
+        if (input.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+        update();
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) inputs[idx - 1].focus();
+        if (e.key === "ArrowLeft" && idx > 0) inputs[idx - 1].focus();
+        if (e.key === "ArrowRight" && idx < inputs.length - 1) inputs[idx + 1].focus();
+      });
+
+      // Paste full code at once
+      input.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, inputs.length);
+        digits.split("").forEach((d, i) => (inputs[i].value = d));
+        inputs[Math.min(digits.length, inputs.length - 1)].focus();
+        update();
+      });
+    });
+
+    inputs[0].focus();
+
+    document.getElementById("otpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = getCode();
+      if (code.length !== 4) {
+        otpBox.classList.add("error");
+        showToast("Please enter the full 4-digit code", "error");
+        return;
+      }
+      // TODO: send `code` to the backend API for verification
+      showToast("Code verified successfully ✓", "success");
+      setTimeout(() => (window.location.href = "set-new-password.html"), 1000);
+    });
+
+    // Resend with 60s countdown
+    let timer;
+    resendBtn.addEventListener("click", () => {
+      showToast("A new code has been sent");
+      let seconds = 60;
+      resendBtn.disabled = true;
+      resendBtn.textContent = `Resend in ${seconds}s`;
+      timer = setInterval(() => {
+        seconds--;
+        resendBtn.textContent = `Resend in ${seconds}s`;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          resendBtn.disabled = false;
+          resendBtn.textContent = "Resend Code";
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

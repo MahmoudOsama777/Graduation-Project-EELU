@@ -58,5 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
       successText.textContent = `We sent a reset code to your ${target}. It may take a minute to arrive.`;
       successBox.hidden = false;
     }, 1200);
+
+    window.open("verification-code.html","_self");
   });
 });
