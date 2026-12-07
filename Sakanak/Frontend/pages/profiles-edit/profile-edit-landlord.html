@@ -4,32 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sakanak - Edit Landlord Details</title>
+    <link rel="stylesheet" href="../../css/">
+    <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css">
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css">
     <link rel="stylesheet" href="../../css/profile-edit-landlord/style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+</head>
 </head>
 <body>
+    
 
-    <!-- Top Navigation Bar -->
-    <header class="navbar">
-        <div class="nav-left">
-            <a href="#" class="back-link">
-                <span>&larr;</span> Cancel and return to owner profile
-            </a>
+  <!-- Main Navbar -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="../../assets/images/logo.png" alt="logo">
         </div>
 
-        <nav class="nav-center">
-            <a href="#" class="active">Dashboard</a>
-            <a href="#">Explore housing</a>
-            <a href="#">Home</a>
-        </nav>
+        <ul class="nav-links">
 
-        <div class="nav-right">
-            <a href="#" class="brand-logo">
-                <span class="brand-text">Sak<span class="highlight">anak</span></span>
-                <img src="../../assets/images/logo.png" alt="Sakanak Logo" class="logo-img">
-            </a>
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="Sakanak/Frontend/pages/booking-student/booking-student.html">Booking</a>
+            </li>
+
+            <li>
+                <a href="Sakanak/Frontend/pages/dashbord/explore.html">Explore</a>
+            </li>
+
+
+
+            <li>
+                <a href="Sakanak/Frontend/pages/about/about.html">About Us</a>
+            </li>
+        </ul>
+
+        <div class="notification">
+            <i class="fa-solid fa-bell"></i>
         </div>
-    </header>
 
+        <div class="user">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+       
+
+    </div>
     <!-- Main Content Container -->
     <main class="main-container">
         
@@ -41,7 +65,7 @@
             </div>
             
             <div class="page-header-inline">
-                <h1>Edit landlord details ⚙️</h1>
+                <h1>Edit landlord details</h1>
                 <p>Update your personal contact details for students.</p>
             </div>
         </div>
@@ -100,7 +124,7 @@
                     <span class="verified-pill">Verified</span>
                     <div class="verification-title-area">
                         <h4>National ID verification details:</h4>
-                        <span class="shield-icon">🛡️</span>
+                        
                     </div>
                 </div>
 
@@ -116,30 +140,25 @@
                 </div>
 
                 <div class="verification-notice">
-                    <span>ℹ️</span> To change your national ID or official documents, contact support directly to avoid losing your verification badge.
+                To change your national ID or official documents, contact support directly to avoid losing your verification badge.
                 </div>
             </div>
-
             <hr class="divider">
-
             <!-- Action Buttons -->
             <div class="form-actions">
                 <button type="submit" class="btn-save">
-                    Save changes 💾
+                    Save changes
                 </button>
                 <button type="button" class="btn-cancel">
                     Cancel
                 </button>
             </div>
-
         </form>
     </main>
-
     <!-- Footer -->
     <footer class="footer">
         <p>&copy; 2026 Sakanak - Landlord Edit Profile Portal</p>
     </footer>
-
     <!-- JavaScript File -->
     <script src="../../js/profile-edit-landlord/main.js"></script>
 </body>

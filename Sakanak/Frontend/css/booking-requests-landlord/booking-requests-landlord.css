@@ -56,16 +56,109 @@ button { font-family: inherit; cursor: pointer; }
 .back-link:hover { color: var(--primary); }
 
 /* ===== Logo ===== */
-.logo { display: inline-flex; align-items: center; gap: 6px; }
-.logo-text { font-size: 26px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); }
-.logo-text span { color: var(--primary); }
-.logo-icon {
-  width: 42px; height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6d5dfc, #4f46e5);
-  display: grid; place-items: center;
+.navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    background-color: white;
+
+    position: fixed;
+    top:0px;
+    left: 0;
+    z-index: 999;
 }
-.logo-icon img { width: 28px; height: auto; display: block; }
+
+.logo{
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary);
+  display: flex ;
+  border-radius: 10%;
+  justify-content: center;
+  align-items: center;
+  margin-left: 50px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 15px;
+  margin-left: 380px;
+}
+
+.nav-links > li {
+    position: relative;
+    padding: 10px 14px;
+}
+
+.nav-links > li > a {
+    position: relative;
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.nav-links > li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--primary);
+    transform: scale(0.7);
+    border-radius: 10%;
+    opacity: 0;
+    transition: 0.3s ease;
+    pointer-events: none;
+}
+.nav-links > li:hover::before {
+    transform: scale(1);
+    opacity: 1;
+}
+.nav-links > li:hover > a {
+    color: var(--primary);
+}
+.nav-links i {
+    font-size: 9px;
+    margin-left: 4px;
+    transition: 0.3s;
+    
+}
+
+.notification {
+   margin-left: 390px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--primary);
+}
+.notification:hover {
+    color: #302d83;
+    transform: scale(1.1);
+}
+
+.user {
+    margin-left: 17px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--primary);
+}
+.user:hover {
+    color: #302d83;
+    transform: scale(1.1);
+}
+
 
 /* ===== Buttons ===== */
 .btn {
@@ -92,7 +185,7 @@ button { font-family: inherit; cursor: pointer; }
 .breadcrumb { font-size: 12px; color: var(--muted); }
 .breadcrumb .active { color: var(--primary); font-weight: 600; }
 
-.page { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+.page { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; margin-top:140px ;padding: 40px 20px; }
 .page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 6px; }
 .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
 

@@ -6,32 +6,54 @@
   <meta name="description" content="Find your ideal student home with Sakanak.">
   <title>Sakanak | Student Housing</title>
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css">
   <link rel="stylesheet" href="Sakanak/Frontend/css/dashbord/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+</head>
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html" aria-label="Sakanak home">
-        <span>Sak<span class="brand-accent">anak</span></span>
-        <img src="Sakanak/Frontend/assets/images/logo.png"
-        alt="Sakanak Logo"
-        class="brand-mark">
-      </a>
+    <!-- Main Navbar -->
+    <div class="navbar">
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="logo">
+            <img src="Sakanak/Frontend/assets/images/logo.png" alt="logo">
+        </div>
 
-      <div class="nav-menu" id="navMenu">
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="Sakanak/Frontend/pages/dashbord/explore.html">Explore</a>
-        <a class="nav-link" href="Sakanak/Frontend/pages/about/about.html">About</a>
-      </div>
+        <ul class="nav-links">
 
-      <div class="nav-actions">
-        <a class="login-link" href="Sakanak/Frontend/pages/login/login.html">Log in</a>
-        <button class="notification-btn" type="button" aria-label="Notifications">♧<span></span></button>
-      </div>
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="Sakanak/Frontend/pages/booking-student/booking-student.html">Booking</a>
+            </li>
+
+            <li>
+                <a href="Sakanak/Frontend/pages/dashbord/explore.html">Explore</a>
+            </li>
+
+
+
+            <li>
+                <a href="Sakanak/Frontend/pages/about/about.html">About Us</a>
+            </li>
+        </ul>
+
+        <div class="notification">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+
+        <div class="user">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+       
+
     </div>
-  </nav>
+
+
 
   <main>
     <section class="hero-section">
@@ -177,13 +199,48 @@
       </div>
     </section>
   </main>
+<footer class="footer">
+        <div class="footer-top">
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="index.html">Sak<span class="brand-accent">anak</span>
-      <img src="Sakanak/Frontend/assets/images/logo.png" alt="Sakanak Logo" class="brand-mark">
-    <p>Find your place. Feel at home.</p>
-    <small>© <span id="currentYear">2026</span> Sakanak. All rights reserved.</small>
-  </footer>
+                    <div class="footer-col">
+                      <div class="brand">
+                        <span>Sakanak</span>
+                      </div>
+                      <p>A platform connecting students away from home with verified housing owners, safely and easily with AI.</p>
+                    </div>
+      
+          <div class="footer-col">
+            <h5>SAFETY & VERIFICATION</h5>
+            <p>All housing owners are verified through national ID checks by our team to ensure a safe student community.</p>
+          </div>
+      
+          <div class="footer-col">
+            <h5>YOUR ACCOUNT</h5>
+            <a href="">Log in</a>
+            <a href="">Create account</a>
+            <a href="">Student / landlord profile</a>
+          </div>
+      
+          <div class="footer-col">
+            <h5>QUICK LINKS</h5>
+            <a href="">Home</a>
+            <a href="">Explore housing</a>
+            <a href="">About us</a>
+          </div>
+      
+      
+        </div>
+      
+        <div class="footer-bottom">
+          <div class="footer-links">
+            <a href="">Support</a>
+            <a href="">Terms of use</a>
+            <a href="">Privacy policy</a>
+          </div>
+          <p>© 2026 Sakanak — All rights reserved.</p>
+        </div>
+      </footer>
+
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="Sakanak/Frontend/js/dashbord/main.js" defer></script>
