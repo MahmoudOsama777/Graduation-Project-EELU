@@ -23,6 +23,9 @@
 
 body {
   background-color: #f8fafd;
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  font-size: 14px;
   color: #1e293b;
   min-height: 100vh;
   display: flex;

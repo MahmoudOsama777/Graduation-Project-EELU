@@ -5,7 +5,9 @@
 body.custom-body {
   margin: 0;
   padding: 24px 16px;
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  font-size: 14px;
   background: radial-gradient(circle at 50% 0%, #eef2ff 0%, #f8fafc 70%);
   color: #1e293b;
   -webkit-font-smoothing: antialiased;

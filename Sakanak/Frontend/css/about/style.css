@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Inter", sans-serif;
+  font-family: "Plus Jakarta Sans";
 }
 
 :root {
@@ -28,6 +28,8 @@ body {
   margin-top: 100px;
   background-color: #f8fafc;
   color: #1e293b;
+  font-weight: 400;
+  font-size: 14px;
 }
 
 a {

@@ -24,8 +24,9 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: "Inter", Arial, sans-serif;
-  font-size: 16px;
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -15,7 +15,9 @@
 
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  font-size: 14px;
   background: #f8fafc;
   color: #0f172a;
   min-height: 100vh;

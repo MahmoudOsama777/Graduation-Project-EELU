@@ -22,12 +22,9 @@
 }
 
 body {
-  font-family:
-    "Outfit",
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400;
+  font-size: 14px;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
