@@ -78,13 +78,11 @@
     <footer class="footer">
       © <span class="year">2026</span> Sakanak · Status Notice Portal
     </footer>
-
-    <script src="../../../js/common/common.js"></script>
+    <script src="../../js/common/common.js"></script>
     <script>
       document.getElementById("newAccountBtn").addEventListener("click", () => {
         showToast("Redirecting to registration…");
-        // TODO: replace with the real register page from the team
-        // window.location.href = "register.html";
+        window.open("../register/register.html", "_self");
       });
 
       document.getElementById("logoutLink").addEventListener("click", (e) => {

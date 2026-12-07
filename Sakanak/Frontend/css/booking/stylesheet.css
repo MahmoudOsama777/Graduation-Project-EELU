@@ -180,41 +180,76 @@ body {
 }
 .footer {
   background-color: #111827;
-  color: #94a3b8;
-  padding: 40px 20px 20px;
-  margin-top: 60px;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: 2fr 2fr 1fr 1.2fr;
-  gap: 30px;
-  max-width: 900px;
-  margin: auto;
-}
-
-.footer-col h5 {
-  color: white;
-  font-size: 15px;
-  margin-bottom: 12px;
-}
-
-.footer-col p {
-  font-size: 17px;
+  color: #d1d5db;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   line-height: 1.6;
 }
 
-.footer a {
-  display: block;
-  color: #94a3b8;
-  text-decoration: none;
-  font-size: 14px;
+.footer__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+.footer__title {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.footer__heading {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.footer__desc {
+  color: #9ca3af;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__list li {
   margin-bottom: 8px;
 }
 
-.footer a:hover {
-  transition: 0.4s;
-  color: white;
+.footer__list a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.footer__list a:hover {
+  color: blueviolet;
+}
+
+.footer__bottom {
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  padding: 18px 24px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.footer__bottom p {
+  margin: 0;
 }
 
 .brand {
@@ -239,26 +274,6 @@ body {
 
 .logo-icon img {
   width: 16px;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 900px;
-  margin: 30px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid #1f2937;
-  font-size: 14px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-}
-
-.footer-links a {
-  margin-bottom: 0;
 }
 
 .page1 {
