@@ -1,0 +1,49 @@
+{
+    "test_data": [
+        {
+            "tag": "greeting",
+            "patterns": [
+                "Hi, I have a question.",
+                "Good evening, can you assist me?",
+                "Hello there, I need some information.",
+                "Hey, are you able to help?"
+            ]
+        },
+        {
+            "tag": "booking",
+            "patterns": [
+                "I am a student searching for somewhere to stay.",
+                "Show accommodation options close to campus.",
+                "I would like to reserve a place for this month.",
+                "Where can I browse rooms available to students?"
+            ]
+        },
+        {
+            "tag": "payment",
+            "patterns": [
+                "What is the process for paying my accommodation fees?",
+                "How can I settle the rent for my room?",
+                "Is there a way to submit my booking payment?",
+                "Where do I complete the rent payment?"
+            ]
+        },
+        {
+            "tag": "cancellation",
+            "patterns": [
+                "I no longer wish to keep this reservation.",
+                "Please help me withdraw from my room booking.",
+                "What should I do if I decide not to stay?",
+                "Can my accommodation reservation be called off?"
+            ]
+        },
+        {
+            "tag": "out_of_scope",
+            "patterns": [
+                "Explain the theory of relativity.",
+                "Who wrote Romeo and Juliet?",
+                "How many planets are in the solar system?",
+                "Give me tips for learning Spanish."
+            ]
+        }
+    ]
+}
