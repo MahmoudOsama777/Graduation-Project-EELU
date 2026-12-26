@@ -118,4 +118,137 @@ document.addEventListener("DOMContentLoaded", () => {
     updateBudgetLabel();
     applyFilters();
   }
+  // AI Chatbot Integration
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.getElementById("chatMessages");
+  const sendChatBtn = document.getElementById("sendChatBtn");
+
+  let conversationId = sessionStorage.getItem("chatConversationId");
+
+  if (chatForm && chatInput && chatMessages && sendChatBtn) {
+    // Restore chat history
+const chatHistoryKey = "studentHousingChatHistory";
+
+function saveChatHistory() {
+  const messages = [...chatMessages.querySelectorAll(".chat-message")];
+
+  const history = messages.map(message => ({
+    text: message.textContent,
+    type: message.classList.contains("user-message") ? "user" : "bot"
+  }));
+
+  sessionStorage.setItem(chatHistoryKey, JSON.stringify(history));
+}
+
+function restoreChatHistory() {
+  const savedHistory = sessionStorage.getItem(chatHistoryKey);
+
+  if (!savedHistory) {
+    saveChatHistory();
+    return;
+  }
+
+  try {
+    const history = JSON.parse(savedHistory);
+
+    chatMessages.innerHTML = "";
+
+    history.forEach(message => {
+      const element = document.createElement("div");
+
+      element.className = message.type === "user"
+        ? "chat-message user-message"
+        : "chat-message bot-message";
+
+      element.textContent = message.text;
+
+      chatMessages.appendChild(element);
+    });
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  } catch (error) {
+    console.error("Could not restore chat history:", error);
+  }
+}
+
+restoreChatHistory();
+
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const message = chatInput.value.trim();
+
+      if (!message) return;
+
+      // Display user message
+      const userMessage = document.createElement("div");
+      userMessage.className = "chat-message user-message";
+      userMessage.textContent = message;
+
+      chatMessages.appendChild(userMessage);
+      saveChatHistory();
+      chatInput.value = "";
+      sendChatBtn.disabled = true;
+      sendChatBtn.textContent = "Sending...";
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      try {
+        const response = await fetch(
+          "http://localhost:5113/api/Chat/send",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: message,
+              conversationId: conversationId
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Chatbot request failed.");
+        }
+
+        // Save conversation ID
+        conversationId = data.conversationId;
+
+        sessionStorage.setItem(
+          "chatConversationId",
+          conversationId
+        );
+
+        // Display bot response
+        const botMessage = document.createElement("div");
+        botMessage.className = "chat-message bot-message";
+        botMessage.textContent = data.answer;
+
+        chatMessages.appendChild(botMessage);
+        saveChatHistory();
+      } catch (error) {
+        console.error("Chatbot Error:", error);
+
+        const errorMessage = document.createElement("div");
+        errorMessage.className = "chat-message bot-message";
+        errorMessage.textContent =
+          "Sorry, something went wrong. Please try again.";
+
+        chatMessages.appendChild(errorMessage);
+        saveChatHistory();
+
+      } finally {
+        sendChatBtn.disabled = false;
+        sendChatBtn.textContent = "Send";
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        chatInput.focus();
+      }
+    });
+  }
 });
