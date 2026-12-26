@@ -1,2 +1,10 @@
 Upcoming Features.txt
 *.bkp
+# .NET Build Files
+**/bin/
+**/obj/
+**/.vs/
+
+# Local Development Settings
+**/appsettings.Development.json
+**/secrets.json
