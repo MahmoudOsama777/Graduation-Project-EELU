@@ -1,2 +1,25 @@
 Upcoming Features.txt
 *.bkp
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET Build Files
+bin/
+obj/
+
+# Logs
+*.log
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+
+# Development Settings
+appsettings.Development.json
+
+# User Secrets
+secrets.json

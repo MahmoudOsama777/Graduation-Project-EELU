@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css" />
     <link rel="stylesheet" href="Sakanak/Frontend/css/dashbord/style.css" />
+    <link rel="stylesheet" href="Sakanak/Frontend/CSS/common/chatbot.css">
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
@@ -127,40 +128,63 @@
         </form>
       </section>
       <section class="ai-band" id="about">
-        <div class="ai-inner">
-          <div class="chat-preview">
-            <div class="chat-topline">
-              <span>UNITSHELTER AI IS READY TO HELP</span><i></i>
-            </div>
-            <div class="chat-message">
-              “For your EGP 3,000 budget and medical studies, try ‘Roommates
-              Housing – Dekki’ just 1.2 km away, with 100 Mbps Wi-Fi. Only 1
-              spot left!”
-            </div>
-            <div class="chat-bottom">
-              <button type="button" class="ask-ai-btn">Ask AI</button>
-              <span>Ask about housing or amenities...</span>
-            </div>
-          </div>
-          <div class="ai-copy">
-            <span class="ai-label">✦ AI Housing Assistant</span>
-            <h2>
-              Ask naturally. Get instant,<br />
-              detailed recommendations!
-            </h2>
-            <p>
-              Our AI analyzes your needs, budget, and preferred distance to
-              recommend the best housing and explain why it fits.
-            </p>
-            <div class="suggestion">
-              “Near Cairo Engineering, under 3,500, fast Wi-Fi”
-            </div>
-            <div class="suggestion">
-              “Best women's housing with a gym in Maadi?”
-            </div>
-          </div>
+  <div class="ai-inner">
+
+    <div class="chat-preview">
+
+      <div class="chat-topline">
+        <span>UNITSHELTER AI IS READY TO HELP</span><i></i>
+      </div>
+
+      <!-- Chat Messages -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-message bot-message">
+          Hello! Welcome to the Student Housing Marketplace.
+          How can I help you today?
         </div>
-      </section>
+      </div>
+
+      <!-- Chat Input -->
+      <form class="chat-bottom" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask about housing or amenities..."
+          autocomplete="off"
+          required
+        />
+
+        <button type="submit" class="ask-ai-btn" id="sendChatBtn">
+          Send
+        </button>
+      </form>
+
+    </div>
+
+    <div class="ai-copy">
+      <span class="ai-label">✦ AI Housing Assistant</span>
+
+      <h2>
+        Ask naturally. Get instant,<br />
+        detailed recommendations!
+      </h2>
+
+      <p>
+        Our AI analyzes your needs, budget, and preferred distance to
+        recommend the best housing and explain why it fits.
+      </p>
+
+      <div class="suggestion">
+        “Near Cairo Engineering, under 3,500, fast Wi-Fi”
+      </div>
+
+      <div class="suggestion">
+        “Best women's housing with a gym in Maadi?”
+      </div>
+    </div>
+
+  </div>
+</section>
       <section class="available-section">
         <div class="available-heading">
           <div class="sort-mini">
@@ -369,5 +393,6 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="Sakanak/Frontend/js/dashbord/main.js" defer></script>
+    <script src="Sakanak/Frontend/js/common/chatbot.js"></script>
   </body>
 </html>
