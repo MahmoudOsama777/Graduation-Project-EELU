@@ -1,2 +1,10 @@
 Upcoming Features.txt
 *.bkp
+
+**/bin/
+**/obj/
+**/.vs/
+
+
+**/appsettings.Development.json
+**/secrets.json
