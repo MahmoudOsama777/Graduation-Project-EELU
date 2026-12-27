@@ -1,172 +1,152 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Booking Requests | Sakanak</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="../../css/booking-requests-landlord/booking-requests-landlord.css"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
+    <link
+      rel="stylesheet"
+      href="../../css/booking-requests-landlord/booking-requests-landlord.css"
+    />
   </head>
   <body>
-    <div class="navbar">
-      <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
-      </div>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
 
       <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../dashbord/explore.html">Explore</a>
-        </li>
-
-        <li>
-          <a href="../about/about.html">About Us</a>
-        </li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">My listings</a></li>
+        <li><a href="#" class="active">Booking requests</a></li>
+        <li><a href="../dashbord/explore.html">Explore</a></li>
       </ul>
 
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
+      <a href="../profiles/profile-landlord.html" class="back-account">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to my account
+      </a>
+    </header>
+
+    <main class="main-content">
+      <div class="page-heading">
+        <h1>Booking requests</h1>
+        <p>Review and manage requests for your listings. Accepting starts a 48-hour simulated payment window.</p>
       </div>
 
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
+      <div class="requests-list" id="requestsList">
+        <!-- Pending request -->
+        <article class="request-card" data-status="pending">
+          <div class="request-top">
+            <div>
+              <h2 class="student-name">Ali Osama Ali</h2>
+              <p class="student-meta">Computer Science · Cairo University</p>
+            </div>
+            <span class="status-badge pending">Pending</span>
+          </div>
 
-    <main class="page">
-      <h1 class="page-title">Incoming student booking requests 📩</h1>
-      <p class="page-sub">
-        Review student requests and profiles, then accept to start the 48-hour
-        test-payment window.
-      </p>
-
-      <div id="requestsList"></div>
-      <p class="empty" id="emptyState">
-        No pending booking requests right now.
-      </p>
-    </main>
-
-    <footer class="footer footer-dark">
-      © <span class="year">2026</span> Sakanak · Landlord Booking Requests
-      Portal
-    </footer>
-
-    <script src="../../js/common/common.js"></script>
-    <script>
-      // Sample data – replace with data from the backend API
-      const requests = [
-        {
-          id: 1,
-          name: "Ali Osama Ali",
-          major: "Computer Science",
-          university: "Cairo University (from Sheikh Zayed)",
-          duration: "6 full months",
-          moveIn: "1 September 2026",
-          property: "Premium apartment — Dokki",
-          status: "pending",
-        },
-      ];
-
-      const list = document.getElementById("requestsList");
-      const empty = document.getElementById("emptyState");
-
-      const initials = (name) =>
-        name
-          .split(" ")
-          .slice(0, 2)
-          .map((n) => n[0])
-          .join("")
-          .toUpperCase();
-      const statusLabel = {
-        pending: "Pending",
-        accepted: "Accepted",
-        rejected: "Rejected",
-      };
-
-      function render() {
-        list.innerHTML = requests
-          .map(
-            (r) => `
-        <article class="request-card" data-id="${r.id}">
-          <div class="request-head">
-            <span class="status-pill ${r.status}">Request status: ${statusLabel[r.status]}</span>
-            <div class="student">
-              <div>
-                <h3>Student: ${r.name}</h3>
-                <p>${r.major} • ${r.university}</p>
-              </div>
-              <div class="avatar">${initials(r.name)}</div>
+          <div class="request-details">
+            <div class="detail-box">
+              <p class="detail-label">Listing and place</p>
+              <p class="detail-value">Dokki apartment · 2A</p>
+            </div>
+            <div class="detail-box">
+              <p class="detail-label">Rental start</p>
+              <p class="detail-value">1 September 2026</p>
+            </div>
+            <div class="detail-box">
+              <p class="detail-label">Rental duration</p>
+              <p class="detail-value">3 months</p>
             </div>
           </div>
 
-          <div class="details">
-            <div><span>Rental period</span><strong>${r.duration}</strong></div>
-            <div><span>Rental start date</span><strong>${r.moveIn}</strong></div>
-            <div><span>Requested property</span><strong>${r.property}</strong></div>
+          <div class="reserved-box">
+            <p class="reserved-title">Place reserved</p>
+            <p class="reserved-note">
+              Rejecting the request releases this place. Accepting keeps it reserved during the payment window.
+            </p>
           </div>
 
           <div class="request-actions">
-            ${
-              r.status === "pending"
-                ? `
-              <div class="btn-group">
-                <button class="btn btn-sm btn-reject" data-action="reject">Reject ✕</button>
-                <button class="btn btn-sm btn-accept" data-action="accept">Accept ✓</button>
-              </div>`
-                : `<div></div>`
-            }
-            <p class="note">ℹ️ On acceptance, the student gets 48 hours to confirm the simulated payment and complete the booking.</p>
+            <button class="btn-accept" type="button">Accept request</button>
+            <button class="btn-reject" type="button">Reject request</button>
+            <a href="../messages/messages.html" class="btn-message">Message student</a>
           </div>
         </article>
-      `,
-          )
-          .join("");
-        empty.style.display = requests.length ? "none" : "block";
-      }
 
-      list.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-action]");
-        if (!btn) return;
-        const id = Number(btn.closest(".request-card").dataset.id);
-        const req = requests.find((r) => r.id === id);
-        const action = btn.dataset.action;
+        <!-- Confirmed -->
+        <article class="request-card" data-status="confirmed">
+          <div class="request-top">
+            <div>
+              <h2 class="student-name">Mariam Nabil · Abbassia apartment</h2>
+              <p class="student-meta">Confirmed · 1 September–30 November 2026</p>
+            </div>
+            <button class="btn-cancel-booking" type="button">Cancel booking</button>
+          </div>
+          <p class="request-note">
+            Cancelling a paid booking releases the place and issues a full simulated refund.
+          </p>
+        </article>
 
-        if (
-          action === "reject" &&
-          !confirm(`Reject the booking request from ${req.name}?`)
-        )
-          return;
+        <!-- Completed -->
+        <article class="request-card" data-status="completed">
+          <div class="request-top">
+            <div>
+              <h2 class="student-name">Nour Adel · Abbassia apartment</h2>
+              <p class="student-meta">Completed · 1 May–31 July 2026</p>
+            </div>
+            <button class="btn-rate" type="button">Rate student</button>
+          </div>
+        </article>
+      </div>
+    </main>
 
-        // TODO: send the decision to the backend API
-        req.status = action === "accept" ? "accepted" : "rejected";
-        showToast(
-          action === "accept"
-            ? "Request accepted — 48-hour payment window started"
-            : "Request rejected",
-          action === "accept" ? "success" : "error",
-        );
-        render();
-      });
+    <footer class="footer">
+      <div class="footer__container">
+        <div class="footer__col">
+          <h3 class="footer__title">Sakanak</h3>
+          <p class="footer__desc">
+            Comfortable and secure student housing designed to support your academic journey.
+          </p>
+        </div>
 
-      render();
-    </script>
+        <div class="footer__col">
+          <h4 class="footer__heading">Navigation</h4>
+          <ul class="footer__list">
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="../booking-student/booking-student.html">Booking</a></li>
+            <li><a href="../booking-student/booking-student-status.html">My bookings</a></li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Information</h4>
+          <ul class="footer__list">
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Housing Rules</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Sakanak. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../../js/booking-requests-landlord/main.js"></script>
   </body>
 </html>

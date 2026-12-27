@@ -1,12 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sakanak - Edit Account & Housing Preferences</title>
     <link rel="stylesheet" href="../../css/profile-edit-student/style.css" />
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
@@ -17,106 +15,69 @@
     />
   </head>
   <body>
-    <div class="navbar">
-      <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
-      </div>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
+      <a href="../profiles/profile-student.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Cancel and return to profile
+      </a>
+    </header>
 
-      <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../dashbord/explore.html">Explore</a>
-        </li>
-        <li>
-          <a href="../about/about.html">About Us</a>
-        </li>
-      </ul>
-
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
-      </div>
-
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
-
-    <!-- Main Content Container -->
     <main class="main-container">
       <div class="page-header">
-        <h1>Edit account & housing preferences</h1>
-        <p>
-          Update your personal details to personalize AI housing
-          recommendations.
-        </p>
+        <h1>Edit account &amp; housing preferences</h1>
+        <p>Update your personal details to personalize AI housing recommendations.</p>
       </div>
 
-      <!-- Form Card -->
       <form class="settings-card" action="#" method="POST">
         <!-- Section 1: Personal Details -->
         <div class="form-section">
-          <div class="section-title-row">
-            <h2>Personal details</h2>
-            <!-- User Icon SVG -->
-            <svg
-              class="section-icon"
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="currentColor"
-            >
-              <path
-                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"
-              />
-            </svg>
-          </div>
+          <h2 class="section-title">Personal details</h2>
 
-          <div class="grid-2-cols">
-            <div class="form-group">
-              <label for="phone">Phone number (unique)</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="e.g. 01012345678"
-              />
-            </div>
-
+          <div class="grid-3-cols">
             <div class="form-group">
               <label for="fullname">Full name</label>
-              <input
-                type="text"
-                id="fullname"
-                name="fullname"
-                placeholder="Enter your full name"
-              />
+              <input id="fullname" name="fullname" type="text" value="Ahmed Mohamed Ibrahim" />
+            </div>
+            <div class="form-group">
+              <label for="email">University email (.edu)</label>
+              <input id="email" name="email" type="email" value="ahmed@cairo.edu" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Egyptian mobile number</label>
+              <input id="phone" name="phone" type="tel" value="010 2345 6789" />
             </div>
 
             <div class="form-group">
-              <label for="governorate">Home governorate</label>
-              <input
-                type="text"
-                id="governorate"
-                name="governorate"
-                placeholder="e.g. Cairo, Giza, Red Sea"
-              />
+              <label for="dob">Date of birth</label>
+              <input id="dob" name="dob" type="text" value="12 April 2005" />
+            </div>
+            <div class="form-group">
+              <label for="university">University</label>
+              <input id="university" name="university" type="text" value="Cairo University" />
+            </div>
+            <div class="form-group">
+              <label for="college">College</label>
+              <input id="college" name="college" type="text" value="Engineering" />
             </div>
 
             <div class="form-group">
-              <label for="university">University & faculty</label>
-              <input
-                type="text"
-                id="university"
-                name="university"
-                placeholder="e.g. EELU - Computers & IT"
-              />
+              <label for="governorate">Governorate</label>
+              <input id="governorate" name="governorate" type="text" value="Sharqia" />
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <input id="gender" name="gender" type="text" value="Male" />
+            </div>
+            <div class="form-group">
+              <label for="profile-pic">Profile picture</label>
+              <label class="upload-btn" for="profile-pic">Upload a JPG or PNG</label>
+              <input id="profile-pic" name="profile_pic" type="file" accept="image/png,image/jpeg" hidden />
             </div>
           </div>
         </div>
@@ -125,59 +86,33 @@
 
         <!-- Section 2: AI Housing Preferences -->
         <div class="form-section">
-          <div class="section-title-row">
-            <h2>AI housing preferences</h2>
-            <!-- Gear Icon SVG -->
-            <svg
-              class="section-icon"
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="currentColor"
-            >
-              <path
-                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
-              />
-            </svg>
-          </div>
+          <h2 class="section-title">AI housing preferences</h2>
 
           <div class="grid-3-cols">
             <div class="form-group">
-              <label for="distance">Max. distance to campus (km)</label>
-              <input
-                type="number"
-                id="distance"
-                name="distance"
-                placeholder="e.g. 5"
-                min="1"
-              />
+              <label for="budget">Monthly budget (EGP)</label>
+              <input id="budget" name="budget" type="number" value="3500" />
+              <small class="hint">More than 0, up to 10,000 EGP</small>
             </div>
-
             <div class="form-group">
               <label for="room-type">Preferred room type</label>
               <select id="room-type" name="room_type">
-                <option value="single">Single (private room)</option>
-                <option value="double">Double (shared by two)</option>
-                <option value="triple">Triple (shared by three)</option>
+                <option value="single">Single</option>
+                <option value="double" selected>Double (2 students)</option>
+                <option value="triple">Triple</option>
               </select>
+              <small class="hint">Single, Double or Triple</small>
             </div>
-
             <div class="form-group">
-              <label for="budget">Maximum monthly budget (EGP)</label>
-              <input
-                type="number"
-                id="budget"
-                name="budget"
-                placeholder="e.g. 3000"
-                step="100"
-              />
+              <label for="distance">Max. campus distance (km)</label>
+              <input id="distance" name="distance" type="number" value="2.0" step="0.1" />
+              <small class="hint">Distance from your university</small>
             </div>
           </div>
         </div>
 
         <hr class="divider" />
 
-        <!-- Action Buttons -->
         <div class="form-actions">
           <button type="submit" class="btn-save">Save changes</button>
           <button type="button" class="btn-cancel">Cancel</button>
@@ -185,12 +120,41 @@
       </form>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-      <p>&copy; 2026 Sakanak - Student Housing Portal</p>
+      <div class="footer__container">
+        <div class="footer__col">
+          <h3 class="footer__title">Sakanak</h3>
+          <p class="footer__desc">
+            Comfortable and secure student housing designed to support your academic journey.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Navigation</h4>
+          <ul class="footer__list">
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="../booking-student/booking-student.html">Booking</a></li>
+            <li><a href="../booking-student/booking-student-status.html">My bookings</a></li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Information</h4>
+          <ul class="footer__list">
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Housing Rules</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Sakanak. All rights reserved.</p>
+      </div>
     </footer>
 
-    <!-- JavaScript File -->
     <script src="../../js/profile-edit-student/main.js"></script>
   </body>
 </html>

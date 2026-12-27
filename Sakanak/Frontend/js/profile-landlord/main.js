@@ -5,7 +5,7 @@ const bookingRequests = [
     major: "Computer Science",
     property: "Dokki apartment",
     start: "1 September 2026",
-    period: "6 months"
+    period: "3 months"
   }
 ];
 
@@ -15,6 +15,7 @@ const properties = [
     title: "Premium apartment near the faculty complex",
     location: "Dokki",
     rooms: 3,
+    roomType: "Double",
     capacity: 6,
     price: 3200,
     status: "available"
@@ -87,7 +88,7 @@ function renderProperties() {
           </span>
           <div class="property-info">
             <p class="property-title">${p.title}</p>
-            <p class="property-meta">${p.location} • ${p.rooms} rooms (capacity: ${p.capacity} students) • EGP ${p.price.toLocaleString("en-US")}/month</p>
+            <p class="property-meta">${p.location} • ${p.rooms} ${p.roomType} rooms • ${p.capacity} students total • ${p.price.toLocaleString("en-US")} EGP/month</p>
           </div>
         </div>
       `

@@ -1,230 +1,147 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Add a new student housing property to Sakanak."
-    />
     <title>Add a Property | Sakanak</title>
-    <link rel="stylesheet" href="../../css/property-add/style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script src="../../js/property-add/main.js" defer></script>
+    <link rel="stylesheet" href="../../css/property-add/style.css" />
   </head>
   <body>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#" aria-label="Sakanak home">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="../../assets/images/logo.png" alt="" />
-          </span>
-        </a>
-        <a class="back-link" href="#" id="backLink">Return to owner profile</a>
-      </div>
+      <a href="../../../../index.html" class="brand">
+        <span class="brand-mark">
+          <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+        </span>
+      </a>
+      <a class="back-link" href="../profiles/profile-landlord.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Cancel and return to owner profile
+      </a>
     </header>
 
     <main class="page-shell">
       <div class="page-heading">
-        <h1>List a new property</h1>
-        <p>
-          Add the housing details and amenities. Student capacity is calculated
-          automatically.
-        </p>
+        <h1>List a new property 🏢</h1>
+        <p>Add the housing details and amenities. Student capacity is calculated automatically.</p>
       </div>
 
       <form class="property-card" id="propertyForm">
-        <section class="form-section basic-section">
+        <!-- Basic -->
+        <section class="form-section">
           <h2>Basic property details</h2>
 
-          <div class="field full-field">
-            <label for="propertyName"
-              >Housing name / apartment title <span>*</span></label
-            >
-            <input
-              id="propertyName"
-              name="propertyName"
-              type="text"
-              placeholder="e.g. Bright student apartment"
-              required
-            />
+          <div class="field">
+            <label for="listingName">Listing name *</label>
+            <input id="listingName" name="listingName" type="text" value="Premium apartment near the faculty complex" required />
           </div>
 
-          <div class="field-grid three-columns">
+          <div class="field-grid two-columns">
             <div class="field">
-              <label for="monthlyRent">Monthly rent (EGP) <span>*</span></label>
-              <input
-                id="monthlyRent"
-                name="monthlyRent"
-                type="number"
-                min="1"
-                step="1"
-                placeholder="e.g. 2500"
-                required
-              />
+              <label for="location">Location *</label>
+              <input id="location" name="location" type="text" value="Dokki, Giza" required />
             </div>
             <div class="field">
-              <label for="housingType"
-                >Student housing type <span>*</span></label
-              >
-              <select id="housingType" name="housingType" required>
-                <option value="" selected disabled>Select type</option>
-                <option value="Shared apartment">Shared apartment</option>
-                <option value="Private room">Private room</option>
-                <option value="Studio">Studio</option>
-                <option value="Shared room">Shared room</option>
-                <option value="Student residence">Student residence</option>
+              <label for="genderPref">Gender preference</label>
+              <select id="genderPref" name="genderPref">
+                <option value="Male" selected>Male students</option>
+                <option value="Female">Female students</option>
+                <option value="Any">Any</option>
               </select>
             </div>
+
             <div class="field">
-              <label for="district">Area / district <span>*</span></label>
-              <input
-                id="district"
-                name="district"
-                type="text"
-                placeholder="e.g. Nasr City"
-                required
-              />
+              <label for="monthlyRent">Monthly rent (EGP) *</label>
+              <input id="monthlyRent" name="monthlyRent" type="number" min="1500" max="10000" value="3200" required />
+              <small class="hint">1,500–10,000 EGP</small>
+            </div>
+            <div class="field">
+              <label for="internetSpeed">Internet speed (Mbps) *</label>
+              <input id="internetSpeed" name="internetSpeed" type="number" min="1" max="1000" value="100" required />
+              <small class="hint">1–1,000 Mbps</small>
             </div>
           </div>
         </section>
 
-        <section class="form-section photos-section">
-          <div class="section-topline">
-            <p class="helper-text">Up to 5 photos (JPG / PNG)</p>
-            <h2>Housing photos <span>*</span></h2>
-          </div>
-          <input
-            class="visually-hidden"
-            id="photos"
-            name="photos"
-            type="file"
-            accept="image/jpeg,image/png"
-            multiple
-          />
-          <label class="upload-zone" id="uploadZone" for="photos" tabindex="0">
-            <span class="upload-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <strong>Click to upload or drag and drop photos</strong>
-            <span class="upload-note"
-              >Supported: JPG, PNG (max. 5 MB per photo)</span
-            >
-          </label>
-          <div class="photo-preview" id="photoPreview" aria-live="polite"></div>
-          <p class="field-error" id="photoError"></p>
-        </section>
+        <!-- Rooms -->
+        <section class="form-section">
+          <h2>Rooms and access</h2>
 
-        <section class="form-section capacity-section">
-          <h2>Rooms &amp; student capacity (automatic)</h2>
-          <div class="field-grid three-columns capacity-grid">
-            <div class="field calculated-field">
-              <label>Calculated total capacity</label>
-              <output id="capacityOutput">0 students (0 rooms × 0)</output>
+          <div class="field-grid two-columns">
+            <div class="field">
+              <label for="numberOfRooms">Number of rooms *</label>
+              <input id="numberOfRooms" name="numberOfRooms" type="number" min="1" max="5" value="3" required />
+              <small class="hint">1–5 rooms</small>
             </div>
             <div class="field">
-              <label for="studentsPerRoom"
-                >Students per room <span>*</span></label
-              >
-              <input
-                id="studentsPerRoom"
-                name="studentsPerRoom"
-                type="number"
-                min="1"
-                max="20"
-                step="1"
-                placeholder="e.g. 2"
-                required
-              />
+              <label for="roomCapacity">Room capacity *</label>
+              <select id="roomCapacity" name="roomCapacity">
+                <option value="1">Single (1 student)</option>
+                <option value="2" selected>Double (2 students)</option>
+                <option value="3">Triple (3 students)</option>
+              </select>
+              <small class="hint">Same for every room</small>
             </div>
-            <div class="field">
-              <label for="numberOfRooms">Number of rooms <span>*</span></label>
-              <input
-                id="numberOfRooms"
-                name="numberOfRooms"
-                type="number"
-                min="1"
-                max="100"
-                step="1"
-                placeholder="e.g. 3"
-                required
-              />
-            </div>
-          </div>
-        </section>
 
-        <section class="form-section amenities-section">
-          <h2>Amenities &amp; services</h2>
-          <div class="field-grid three-columns">
+            <div class="field">
+              <label for="floor">Floor</label>
+              <input id="floor" name="floor" type="number" min="1" max="7" value="3" />
+              <small class="hint">Floors 1–7</small>
+            </div>
             <div class="field">
               <label for="elevator">Elevator available</label>
               <select id="elevator" name="elevator">
-                <option value="" selected disabled>Select option</option>
-                <option value="Yes">Yes</option>
+                <option value="Yes" selected>Yes</option>
                 <option value="No">No</option>
               </select>
+              <small class="hint">Yes or No</small>
             </div>
-            <div class="field">
-              <label for="floorNumber">Floor number <span>*</span></label>
-              <input
-                id="floorNumber"
-                name="floorNumber"
-                type="number"
-                min="0"
-                max="200"
-                step="1"
-                placeholder="e.g. 2"
-                required
-              />
-            </div>
-            <div class="field">
-              <label for="internetSpeed"
-                >Internet speed (Mbps) <span>*</span></label
-              >
-              <input
-                id="internetSpeed"
-                name="internetSpeed"
-                type="number"
-                min="1"
-                step="1"
-                placeholder="e.g. 50"
-                required
-              />
-            </div>
+          </div>
+
+          <div class="capacity-box">
+            <p id="capacityOutput">Student capacity: 6 students (3 rooms × 2)</p>
+            <small>Read only. Availability updates automatically from remaining places.</small>
+          </div>
+        </section>
+
+        <!-- Description -->
+        <section class="form-section">
+          <h2>Description, facilities and photos</h2>
+
+          <div class="field-box">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" value="Furnished apartment with study desks, near Cairo University." />
+          </div>
+
+          <div class="field-box">
+            <label for="services">Services and facilities</label>
+            <input id="services" name="services" type="text" value="Wi-Fi, air conditioning, shared kitchen, laundry" />
+          </div>
+
+          <div class="field-box">
+            <label>Room and housing photos *</label>
+            <p class="hint">Add at least one photo so students can view the rooms before booking.</p>
+            <input id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple hidden />
+            <label class="upload-btn" for="photos">Upload photos</label>
+            <div class="photo-preview" id="photoPreview"></div>
+            <p class="field-error" id="photoError"></p>
           </div>
         </section>
 
         <div class="form-actions">
-          <button class="button button-primary" type="submit">
-            Publish property
-          </button>
-          <button
-            class="button button-secondary"
-            type="reset"
-            id="cancelButton"
-          >
-            Cancel
-          </button>
+          <button type="submit" class="btn-primary">Publish listing</button>
+          <button type="reset" class="btn-cancel">Cancel</button>
+          <button type="button" class="btn-soft" id="estimateBtn">Estimate fair rent</button>
         </div>
-        <p
-          class="form-message"
-          id="formMessage"
-          role="status"
-          aria-live="polite"
-        ></p>
       </form>
     </main>
+
+    <script src="../../js/property-add/main.js"></script>
   </body>
 </html>

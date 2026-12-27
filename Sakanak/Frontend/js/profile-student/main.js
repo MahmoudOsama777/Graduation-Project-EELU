@@ -1,12 +1,12 @@
 const roommates = [
   {
     name: "Karim Ahmed",
-    details: "Computer Science • Cairo University (from Giza)",
+    details: "Computer Science • Cairo University • Giza governorate",
     initials: "KA"
   },
   {
     name: "Mostafa Ali",
-    details: "Engineering • Cairo University (from Alexandria)",
+    details: "Engineering • Cairo University • Alexandria governorate",
     initials: "MA"
   }
 ];
@@ -30,19 +30,6 @@ function renderRoommates(list) {
     .join("");
 }
 
-function setupCancelButton() {
-  const btn = document.getElementById("cancelBtn");
-  if (!btn) return;
-
-  btn.addEventListener("click", () => {
-    const confirmed = confirm("Are you sure you want to cancel this booking?");
-    if (confirmed) {
-      alert("Cancellation request sent (placeholder)");
-    }
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   renderRoommates(roommates);
-  setupCancelButton();
 });
