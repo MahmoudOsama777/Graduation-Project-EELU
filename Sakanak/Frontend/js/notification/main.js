@@ -1,39 +1,79 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const list = document.getElementById("notifList");
-  const badge = document.getElementById("newBadge");
-  const bellDot = document.getElementById("bellDot");
+  const notifList = document.getElementById("notifList");
+  const newBadge = document.getElementById("newBadge");
   const markAllBtn = document.getElementById("markAllBtn");
 
-  // Recalculate unread count and update badge, bell dot and button state
-  function updateCounter() {
-    const unread = list.querySelectorAll(".notif.unread").length;
+  if (!notifList || !newBadge || !markAllBtn) return;
 
-    badge.textContent = `${unread} New`;
-    badge.classList.toggle("hidden", unread === 0);
-    bellDot.classList.toggle("hidden", unread === 0);
-    markAllBtn.disabled = unread === 0;
+  function updateUnreadCount() {
+    const unreadCount = notifList.querySelectorAll(
+      '.notif[data-unread="true"]'
+    ).length;
+
+    newBadge.textContent = `${unreadCount} unread`;
+
+    if (unreadCount === 0) {
+      markAllBtn.disabled = true;
+      markAllBtn.style.opacity = "0.55";
+      markAllBtn.style.cursor = "default";
+    } else {
+      markAllBtn.disabled = false;
+      markAllBtn.style.opacity = "1";
+      markAllBtn.style.cursor = "pointer";
+    }
   }
 
-  // Turn a single notification into the "read" state
   function markAsRead(card) {
-    card.classList.remove("unread", "accent-indigo", "accent-amber", "accent-green");
+    card.classList.remove("unread");
     card.classList.add("read");
-    card.removeAttribute("data-unread");
+    card.dataset.unread = "false";
+
+    const unreadLabel = card.querySelector(".unread-label");
+    if (unreadLabel) unreadLabel.remove();
+
+    const markReadBtn = card.querySelector(".btn-mark-read");
+    if (markReadBtn) markReadBtn.remove();
   }
 
-  // Click a card to mark it as read
-  list.addEventListener("click", (e) => {
-    const card = e.target.closest(".notif.unread");
-    if (!card) return;
-    markAsRead(card);
-    updateCounter();
+  function showEmptyStateIfNeeded() {
+    const remaining = notifList.querySelectorAll(".notif").length;
+    if (remaining === 0 && !notifList.querySelector(".empty-state")) {
+      const emptyMsg = document.createElement("p");
+      emptyMsg.className = "empty-state";
+      emptyMsg.textContent = "No notifications right now.";
+      notifList.appendChild(emptyMsg);
+    }
+  }
+
+  notifList.addEventListener("click", (event) => {
+    const markBtn = event.target.closest(".btn-mark-read");
+    if (markBtn) {
+      const card = markBtn.closest(".notif");
+      if (card) {
+        markAsRead(card);
+        updateUnreadCount();
+      }
+      return;
+    }
+
+    const deleteBtn = event.target.closest(".btn-delete");
+    if (deleteBtn) {
+      const card = deleteBtn.closest(".notif");
+      if (card) {
+        card.remove();
+        updateUnreadCount();
+        showEmptyStateIfNeeded();
+      }
+    }
   });
 
-  // Mark all as read
   markAllBtn.addEventListener("click", () => {
-    list.querySelectorAll(".notif.unread").forEach(markAsRead);
-    updateCounter();
+    const unreadCards = notifList.querySelectorAll(
+      '.notif[data-unread="true"]'
+    );
+    unreadCards.forEach((card) => markAsRead(card));
+    updateUnreadCount();
   });
 
-  updateCounter();
+  updateUnreadCount();
 });
