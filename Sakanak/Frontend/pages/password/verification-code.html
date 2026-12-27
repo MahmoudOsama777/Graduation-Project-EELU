@@ -1,33 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Verification Code | Sakanak</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../css/verfication-code/style.css" />
   </head>
-  <body class="bg-blue">
-    <header class="topbar">
-      <a href="#" class="logo">
-        <span class="logo-icon"
-          ><img src="../../assets/images/logo.png" alt="Sakanak logo"
-        /></span>
+  <body>
+    <header class="top-bar">
+      <a href="../../../../index.html" class="logo" aria-label="Sakanak home">
+        <span class="logo-icon">
+          <img
+            src="../../assets/images/logo.png"
+            alt="Sakanak logo"
+            class="logo-img"
+          />
+        </span>
       </a>
-      <a href="../login/login.html" class="back-link">Back to Login</a>
+      <a href="../login/login.html" class="back-link">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Login</span>
+      </a>
     </header>
 
-    <main class="center-wrap">
-      <form class="card card-sm" id="otpForm" novalidate>
-        <div class="icon-badge">✉️</div>
+    <main class="center">
+      <form class="card" id="otpForm" novalidate>
+        <div class="icon-badge" aria-hidden="true">✉️</div>
         <h1>Enter Verification Code</h1>
         <p class="subtitle">
-          We have sent a 4-digit verification code to your mobile number /
-          email. Please enter it below.
+          Enter the 4-digit code sent to your registered email address or phone
+          number.
         </p>
 
         <div class="otp" id="otp">
@@ -58,12 +66,14 @@
           />
         </div>
 
-        <button
-          type="submit"
-          class="btn btn-primary btn-block"
-          id="verifyBtn"
-          disabled
-        >
+        <p
+          class="otp-msg"
+          id="otpMsg"
+          role="alert"
+          aria-live="polite"
+        ></p>
+
+        <button type="submit" class="submit-btn" id="verifyBtn" disabled>
           Verify Code &amp; Continue
         </button>
 
@@ -76,46 +86,77 @@
       </form>
     </main>
 
-    <footer class="footer">
-      © <span class="year">2026</span> Sakanak · OTP Verification Portal
-    </footer>
-
     <script src="../../js/common/common.js"></script>
     <script>
+      const otpForm = document.getElementById("otpForm");
       const otpBox = document.getElementById("otp");
       const inputs = [...otpBox.querySelectorAll("input")];
+      const otpMsg = document.getElementById("otpMsg");
       const verifyBtn = document.getElementById("verifyBtn");
       const resendBtn = document.getElementById("resendBtn");
 
+      const notify = (message, type = "info") => {
+        if (typeof showToast === "function") {
+          if (type === "info") {
+            showToast(message);
+          } else {
+            showToast(message, type);
+          }
+        }
+        otpMsg.textContent = message;
+        otpMsg.className = `otp-msg ${type}`;
+      };
+
+      const clearMessage = () => {
+        otpMsg.textContent = "";
+        otpMsg.className = "otp-msg";
+      };
+
       const getCode = () => inputs.map((i) => i.value).join("");
+
       const update = () => {
         inputs.forEach((i) => i.classList.toggle("filled", i.value !== ""));
         verifyBtn.disabled = getCode().length !== inputs.length;
         otpBox.classList.remove("error");
+        if (otpMsg.classList.contains("error")) {
+          clearMessage();
+        }
       };
 
       inputs.forEach((input, idx) => {
         input.addEventListener("input", () => {
           input.value = input.value.replace(/\D/g, "").slice(-1);
-          if (input.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+          if (input.value && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
           update();
         });
 
         input.addEventListener("keydown", (e) => {
-          if (e.key === "Backspace" && !input.value && idx > 0)
+          if (e.key === "Backspace" && !input.value && idx > 0) {
             inputs[idx - 1].focus();
-          if (e.key === "ArrowLeft" && idx > 0) inputs[idx - 1].focus();
-          if (e.key === "ArrowRight" && idx < inputs.length - 1)
+          }
+          if (e.key === "ArrowLeft" && idx > 0) {
+            inputs[idx - 1].focus();
+          }
+          if (e.key === "ArrowRight" && idx < inputs.length - 1) {
             inputs[idx + 1].focus();
+          }
         });
 
-        // Paste full code at once
+        // Paste full 4-digit code at once
         input.addEventListener("paste", (e) => {
           e.preventDefault();
           const digits = (e.clipboardData.getData("text") || "")
             .replace(/\D/g, "")
             .slice(0, inputs.length);
-          digits.split("").forEach((d, i) => (inputs[i].value = d));
+
+          if (!digits) return;
+
+          inputs.forEach((i) => (i.value = ""));
+          digits.split("").forEach((d, i) => {
+            inputs[i].value = d;
+          });
           inputs[Math.min(digits.length, inputs.length - 1)].focus();
           update();
         });
@@ -123,26 +164,28 @@
 
       inputs[0].focus();
 
-      document.getElementById("otpForm").addEventListener("submit", (e) => {
+      otpForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const code = getCode();
-        if (code.length !== 4) {
+        if (code.length !== inputs.length) {
           otpBox.classList.add("error");
-          showToast("Please enter the full 4-digit code", "error");
+          notify("Please enter the full 4-digit code.", "error");
           return;
         }
+
         // TODO: send `code` to the backend API for verification
-        showToast("Code verified successfully ✓", "success");
-        setTimeout(
-          () => (window.location.href = "set-new-password.html"),
-          1000,
-        );
+        verifyBtn.disabled = true;
+        notify("Code verified successfully ✓", "success");
+        setTimeout(() => {
+          window.location.href = "set-new-password.html";
+        }, 1000);
       });
 
       // Resend with 60s countdown
       let timer;
       resendBtn.addEventListener("click", () => {
-        showToast("A new code has been sent");
+        clearInterval(timer);
+        notify("A new code has been sent.", "info");
         let seconds = 60;
         resendBtn.disabled = true;
         resendBtn.textContent = `Resend in ${seconds}s`;
