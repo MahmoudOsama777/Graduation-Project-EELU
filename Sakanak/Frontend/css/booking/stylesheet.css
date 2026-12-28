@@ -23,7 +23,7 @@ body {
   background-color: #ffffff;
   border-bottom: 1px solid #eef2f6;
   height: 76px;
-  padding: 0 6%;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -461,7 +461,7 @@ body.page2 {
   background-color: #ffffff;
   border-bottom: 1px solid #eef2f6;
   height: 76px;
-  padding: 0 6%;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
