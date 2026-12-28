@@ -1,4 +1,4 @@
-DEFAULT_WEIGHTS = {   #  30 + 25 + 15 + 15 + 15 = 100%
+DEFAULT_WEIGHTS = {   
     "budget": 35,
     "distance": 30,
     "internet": 20,
