@@ -16,13 +16,12 @@ function showMessage(text, isError) {
 }
 
 form.addEventListener("submit", async (event) => {
-  event.preventDefault(); // stop the page from reloading
+  event.preventDefault(); 
   showMessage("", false);
 
   const identifier = identifierInput.value.trim();
   const password = passwordInput.value;
 
-  // Validation
   if (!identifier || !password.trim()) {
     showMessage("Please enter your email/phone and password.", true);
     return;
@@ -36,7 +35,6 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // The database stores phones as +20..., so 010... becomes +2010...
   const loginId = isPhone ? `+2${identifier}` : identifier;
 
   button.disabled = true;

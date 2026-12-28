@@ -19,7 +19,6 @@ function showForm(isStudent) {
 studentTab.addEventListener("click", () => showForm(true));
 landlordTab.addEventListener("click", () => showForm(false));
 
-// ---------- Student registration ----------
 const button = studentForm.querySelector('button[type="submit"]');
 
 const message = document.createElement("p");
@@ -94,7 +93,7 @@ studentForm.addEventListener("submit", async (event) => {
       body: JSON.stringify({
         fullName,
         email: email.toLowerCase(),
-        phone: `+2${phone}`, // 010... becomes +2010...
+        phone: `+2${phone}`,
         password,
         birthdate,
         gender: gender === "male" ? "Male" : "Female",
@@ -122,7 +121,6 @@ studentForm.addEventListener("submit", async (event) => {
   }
 });
 
-// ---------- Landlord (validation only, no API yet) ----------
 const landlordButton = landlordForm.querySelector('button[type="submit"]');
 
 const landlordMessage = document.createElement("p");
@@ -166,14 +164,12 @@ landlordForm.addEventListener("submit", (event) => {
 
 showForm(true);
 
-// The API returns either plain text or a validation object
 async function readError(response) {
   const text = await response.text();
   try {
     const data = JSON.parse(text);
     if (data.errors) return Object.values(data.errors).flat().join(" ");
   } catch {
-    // plain text
   }
   return response.status < 500 && text ? text : `Registration failed (error ${response.status}).`;
 }
