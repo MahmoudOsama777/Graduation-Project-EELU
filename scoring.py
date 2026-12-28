@@ -45,19 +45,6 @@ def calculate_internet_score(actual_speed, required_speed):
 
     return round(score, 2)
 # ///////////////////////////////////////////////////
-def calculate_transportation_score(transportation):
-
-    scores = {
-        "available": 100,
-        "limited": 50,
-        "unavailable": 0
-    }
-
-    if transportation not in scores:
-        raise ValueError("Invalid transportation value")
-
-    return scores[transportation]
-# /////////////////////////////////////////////////////
 def calculate_room_type_score(student_room_type, housing_room_type):
 
     if student_room_type == housing_room_type:
