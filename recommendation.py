@@ -59,15 +59,7 @@ def generate_explanation(scores):
         else:
             weaknesses.append("Internet speed is insufficient")
 
-    # Transportation
-    if "transportation" in scores:
-        if scores["transportation"] == 100:
-            strengths.append("Good transportation availability")
-        elif scores["transportation"] == 50:
-            weaknesses.append("Limited transportation availability")
-        else:
-            weaknesses.append("Transportation is unavailable")
-
+  
     # Room Type
     if "room_type" in scores:
         if scores["room_type"] == 100:
