@@ -17,102 +17,124 @@
     <link rel="stylesheet" href="../../css/profile-admin/style.css" />
   </head>
   <body>
-    <div class="navbar">
-      <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
-      </div>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
 
       <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../dashbord/explore.html">Explore</a>
-        </li>
-
-        <li>
-          <a href="../about/about.html">About Us</a>
-        </li>
+        <li><a href="../../../../index.html">Home</a></li>
+        <li><a href="#" class="active">Overview</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">Verification</a></li>
       </ul>
 
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Profile">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <a href="../login/login.html" class="logout-link">Log out</a>
       </div>
-
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
+    </header>
 
     <main class="main-content">
       <div class="page-title">
-        <h1>Landlord identity verification panel</h1>
+        <h1>Marketplace overview</h1>
         <p>
-          Review landlord requests and national ID photos to make verification
-          decisions under the stated standards.
+          Track listing activity, popular areas and rents. Review reports and manage landlord verification.
         </p>
       </div>
 
       <section class="stats-row">
         <div class="card stat-card">
-          <p class="stat-label">Total available properties</p>
-          <p class="stat-value stat-green">124</p>
+          <p class="stat-label">Active listings</p>
+          <p class="stat-value">124</p>
         </div>
         <div class="card stat-card">
-          <p class="stat-label">Verified landlords</p>
-          <p class="stat-value stat-indigo">48</p>
+          <p class="stat-label">Most popular area</p>
+          <p class="stat-value stat-small">Dokki, Giza</p>
         </div>
         <div class="card stat-card">
-          <p class="stat-label">Pending verification requests</p>
-          <p class="stat-value stat-orange">2</p>
+          <p class="stat-label">Average monthly rent</p>
+          <p class="stat-value stat-small">3,850 EGP</p>
         </div>
       </section>
 
-      <section class="card queue-card">
-        <div class="queue-head">
-          <span class="queue-pill">Review queue</span>
-          <h2 class="card-title">New landlord verification requests</h2>
-        </div>
+      <div class="grid-two">
+        <!-- Popular areas -->
+        <section class="card">
+          <h2 class="card-title">Popular areas</h2>
+          <p class="card-subtitle">Ranked by active listings</p>
 
-        <div class="request-list" id="requestList"></div>
-      </section>
+          <div class="area-list">
+            <div class="area-row">
+              <p class="area-name">Dokki, Giza</p>
+              <p class="area-meta">36 listings • 3,600 EGP/month</p>
+            </div>
+            <div class="area-row">
+              <p class="area-name">Abbassia, Cairo</p>
+              <p class="area-meta">28 listings • 4,250 EGP/month</p>
+            </div>
+            <div class="area-row">
+              <p class="area-name">Nasr City, Cairo</p>
+              <p class="area-meta">19 listings • 4,100 EGP/month</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Moderation + verification -->
+        <section class="card">
+          <h2 class="card-title">Moderation queue</h2>
+          <p class="card-subtitle">
+            Review reported listings before removing them. Repeated reports can lead to a landlord ban.
+          </p>
+
+          <div class="mod-box">
+            <p class="mod-label">Reported listing</p>
+            <p class="mod-value">Nasr City studio • 4 reports</p>
+          </div>
+          <button class="btn-soft" type="button">Review reports</button>
+
+          <h2 class="card-title mt-24">Landlord verification</h2>
+          <p class="card-subtitle">
+            Add verification information after reviewing a landlord's publishing history.
+          </p>
+
+          <div class="mod-box">
+            <p class="mod-label">Landlord to review</p>
+            <p class="mod-value">Ahmed Mahmoud • 12 published listings</p>
+          </div>
+          <button class="btn-soft" type="button">Manage verification</button>
+        </section>
+      </div>
     </main>
 
     <footer class="footer" dir="ltr" lang="en">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
-            Comfortable and secure student housing designed to support your
-            academic journey.
+            Comfortable and secure student housing designed to support your academic journey.
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
           <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#rooms">Rooms &amp; Rates</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="#">Overview</a></li>
+            <li><a href="#">Reports</a></li>
+            <li><a href="#">Verification</a></li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
           <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#rules">Housing Rules</a></li>
-            <li><a href="#faq">FAQs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
           </ul>
         </div>
       </div>

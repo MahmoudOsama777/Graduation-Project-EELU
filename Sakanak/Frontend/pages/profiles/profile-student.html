@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="ltr">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,69 +17,62 @@
     <link rel="stylesheet" href="../../css/profile-student/style.css" />
   </head>
   <body>
-    <div class="navbar">
-      <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
-      </div>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
 
       <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../dashbord/explore.html">Explore</a>
-        </li>
-
-        <li>
-          <a href="../about/about.html">About Us</a>
-        </li>
+        <li><a href="../../../../index.html">Home</a></li>
+        <li><a href="../booking-student/booking-student.html">Booking</a></li>
+        <li><a href="../dashbord/explore.html">Explore</a></li>
+        <li><a href="../about/about.html">About Us</a></li>
       </ul>
 
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <button class="icon-btn" aria-label="Profile">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <a href="../login/login.html" class="logout-link">Log out</a>
       </div>
-
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
+    </header>
 
     <main class="main-content">
+      <!-- Profile card -->
       <section class="card profile-card">
-        <button class="btn-edit" type="button">Edit details</button>
+        <a href="../profiles-edit/profile-edit-student.html" class="btn-edit">
+          Edit details ✏️
+        </a>
 
         <div class="profile-info">
           <h1 class="profile-name" id="profileName">Ahmed Mohamed Ibrahim</h1>
-          <p class="profile-subtitle">Engineering student • Cairo University</p>
+          <p class="profile-subtitle" id="profileSubtitle">
+            Engineering student • Cairo University
+          </p>
 
           <div class="chips">
-            <span class="chip chip-small">Male</span>
-            <span class="chip chip-age">Age: 21</span>
-            <span class="chip chip-gov">Governorate: Sharqia</span>
+            <span class="chip chip-small" id="profileGender">Male</span>
+            <span class="chip chip-age" id="profileAge">Age: 21</span>
+            <span class="chip chip-gov" id="profileGovernorate">Governorate: Sharqia</span>
           </div>
+
+          <p class="profile-contact" id="profileContact">
+            ahmed@cairo.edu • 010 2345 6789
+          </p>
         </div>
 
         <div class="avatar">
-          <svg
-            viewBox="0 0 24 24"
-            width="56"
-            height="56"
-            fill="#4F46E5"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"
-            />
+          <svg viewBox="0 0 24 24" width="56" height="56" fill="#4F46E5" aria-hidden="true">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
           </svg>
         </div>
       </section>
 
       <div class="grid-two">
+        <!-- Booking card -->
         <section class="card">
           <h2 class="card-title">Current booking status</h2>
 
@@ -90,37 +83,25 @@
             </span>
 
             <h3 class="booking-title">Premium apartment — Dokki</h3>
-            <p class="booking-duration">
-              Rental: 3 months (until the end of the semester)
-            </p>
+            <p class="booking-duration">Rental: 3 full months</p>
 
             <div class="booking-footer">
-              <button class="btn-cancel" type="button" id="cancelBtn">
-                Cancel booking
-              </button>
+              <a href="../booking-student/booking-student-status.html" class="btn-manage">
+                Manage booking
+              </a>
               <span class="booking-rent">Monthly rent: EGP 3,200</span>
             </div>
           </div>
         </section>
 
+        <!-- Preferences card -->
         <section class="card">
           <div class="card-head">
-            <h2 class="card-title">AI housing preferences</h2>
+            <h2 class="card-title">Saved housing preferences</h2>
             <span class="icon-badge" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="#64748B"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3" />
-                <path
-                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
-                />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
             </span>
           </div>
@@ -142,55 +123,50 @@
         </section>
       </div>
 
+      <!-- Roommates card -->
       <section class="card">
         <div class="card-head">
           <h2 class="card-title">Current roommates</h2>
           <span class="icon-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="#64748B">
-              <path
-                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
-              />
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
             </svg>
           </span>
         </div>
         <p class="card-subtitle">
-          Basic details shared with students in the same housing
+          Only full name, college, university and governorate are shown here.
         </p>
 
         <div class="roommates-grid" id="roommatesGrid"></div>
       </section>
     </main>
 
-    <footer class="footer" dir="ltr" lang="en">
+    <footer class="footer">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
-            Comfortable and secure student housing designed to support your
-            academic journey.
+            Comfortable and secure student housing designed to support your academic journey.
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
           <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#rooms">Rooms &amp; Rates</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="../booking-student/booking-student.html">Booking</a></li>
+            <li><a href="../booking-student/booking-student-status.html">My bookings</a></li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
           <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#rules">Housing Rules</a></li>
-            <li><a href="#faq">FAQs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Housing Rules</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
           </ul>
         </div>
       </div>

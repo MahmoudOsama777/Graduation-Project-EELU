@@ -1,14 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sakanak - Edit Landlord Details</title>
-    <link rel="stylesheet" href="../../css/" />
-    <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css" />
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css" />
-    <link rel="stylesheet" href="../../css/profile-edit-landlord/style.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -17,66 +12,52 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="../../css/profile-edit-landlord/style.css" />
   </head>
 
   <body>
-    <!-- Main Navbar -->
-    <div class="navbar">
-      <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
-      </div>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
+      <a href="../profiles/profile-landlord.html" class="back-link">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Cancel and return to owner profile
+      </a>
+    </header>
 
-      <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../dashbord/explore.html">Explore</a>
-        </li>
-
-        <li>
-          <a href="../about/about.html">About Us</a>
-        </li>
-      </ul>
-
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
-      </div>
-
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
-    <!-- Main Content Container -->
     <main class="main-container">
-      <!-- Top Info Bar inside Page -->
       <div class="top-action-bar">
         <div class="verified-badge-box">
-          <span class="badge-text">Verified landlord account</span>
-          <span class="check-icon">&#10003;</span>
+          <span>Verified landlord account</span>
+          <span class="check-icon">✓</span>
         </div>
 
         <div class="page-header-inline">
-          <h1>Edit landlord details</h1>
+          <h1>Edit landlord details ⚙️</h1>
           <p>Update your personal contact details for students.</p>
         </div>
       </div>
 
-      <!-- Form Card -->
       <form class="settings-card" action="#" method="POST">
-        <!-- Section: Profile Photo -->
+        <!-- Profile Photo -->
         <div class="profile-photo-section">
           <div class="photo-info">
             <h3>Profile photo</h3>
-            <p>
-              Students will see this photo when browsing available housing (JPG
-              or PNG).
-            </p>
+            <p>Upload a JPG or PNG for your public landlord profile.</p>
           </div>
           <div class="avatar-wrapper" title="Click to upload photo">
             <div class="avatar-box" id="avatarDisplay">AM</div>
@@ -92,11 +73,10 @@
 
         <hr class="divider" />
 
-        <!-- Section 2: Personal & Contact Details -->
+        <!-- Personal & contact details -->
         <div class="form-section">
           <div class="section-title-row">
-            <h2>Personal & contact details</h2>
-            <!-- User Icon SVG -->
+            <h2>Personal &amp; contact details</h2>
             <svg
               class="section-icon"
               viewBox="0 0 24 24"
@@ -112,34 +92,34 @@
 
           <div class="grid-3-cols">
             <div class="form-group">
-              <label for="governorate">Home governorate / city *</label>
-              <input
-                type="text"
-                id="governorate"
-                name="governorate"
-                placeholder="e.g. Cairo, Giza"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="phone">Contact phone number (unique) *</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="e.g. 01012345678"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="fullname">Full name (as on national ID) *</label>
+              <label for="fullname">Full name</label>
               <input
                 type="text"
                 id="fullname"
                 name="fullname"
-                placeholder="Enter full name"
+                value="Mahmoud El Sayed Hassan"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="01112345678"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value="mahmoud@example.com"
                 required
               />
             </div>
@@ -148,46 +128,72 @@
 
         <hr class="divider" />
 
-        <!-- Section 3: National ID Verification Details -->
+        <!-- Verification box -->
         <div class="verification-box">
           <div class="verification-header">
             <span class="verified-pill">Verified</span>
             <div class="verification-title-area">
-              <h4>National ID verification details:</h4>
+              <h4>Landlord verification</h4>
+              <img class="shield-icon-img" src="../../assets/images/shield.png" alt="shield" />
             </div>
           </div>
 
           <div class="verification-grid">
             <div class="ver-item">
-              <span class="ver-label">Documents:</span>
-              <span class="ver-value"
-                >National ID photo reviewed and approved by admin</span
-              >
-            </div>
-            <div class="ver-item">
-              <span class="ver-label">Registered national ID:</span>
-              <span class="ver-value id-number">29805XXXXXXXXX</span>
+              <span class="ver-label">Verified badge shown on your public profile</span>
+              <span class="ver-value">Status set by an administrator</span>
             </div>
           </div>
 
           <div class="verification-notice">
-            To change your national ID or official documents, contact support
-            directly to avoid losing your verification badge.
+            Admins may add verification after you publish multiple listings.
           </div>
         </div>
+
         <hr class="divider" />
-        <!-- Action Buttons -->
+
         <div class="form-actions">
-          <button type="submit" class="btn-save">Save changes</button>
+          <button type="submit" class="btn-save">Save changes 💾</button>
           <button type="button" class="btn-cancel">Cancel</button>
         </div>
       </form>
     </main>
-    <!-- Footer -->
+
     <footer class="footer">
-      <p>&copy; 2026 Sakanak - Landlord Edit Profile Portal</p>
+      <div class="footer__container">
+        <div class="footer__col">
+          <h3 class="footer__title">Sakanak</h3>
+          <p class="footer__desc">
+            Comfortable and secure student housing designed to support your academic journey.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Navigation</h4>
+          <ul class="footer__list">
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">My listings</a></li>
+            <li><a href="../booking-requests-landlord/booking-requests-landlord.html">Booking requests</a></li>
+            <li><a href="../property-add/property-add.html">Add property</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Information</h4>
+          <ul class="footer__list">
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Housing Rules</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Sakanak. All rights reserved.</p>
+      </div>
     </footer>
-    <!-- JavaScript File -->
+
     <script src="../../js/profile-edit-landlord/main.js"></script>
   </body>
 </html>

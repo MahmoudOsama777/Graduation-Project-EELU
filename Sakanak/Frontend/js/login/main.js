@@ -1,103 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const loginForm = document.getElementById("form-login");
+  const identifierInput = document.getElementById("login-identifier");
+  const passwordInput = document.getElementById("login-password");
 
-    const loginForm = document.getElementById("form-login");
-    const studentForm = document.getElementById("form-student");
-    const landlordForm = document.getElementById("form-landlord");
-    const adminForm = document.getElementById("form-admin");
-    const signupButton = document.getElementById("show-signup");
-    const signupForms = [
-        studentForm,
-        landlordForm,
-        adminForm
-    ];
-    function hideAllForms() {
-        loginForm.classList.add("hidden");
+  if (loginForm) {
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-        signupForms.forEach(form => {
-            if (form) {
-                form.classList.add("hidden");
-            }
-        });
-    }
-    function showLoginForm() {
-        hideAllForms();
-        loginForm.classList.remove("hidden");
-    }
-    signupButton.addEventListener("click", () => {
+      const identifier = identifierInput.value.trim();
+      const password = passwordInput.value.trim();
 
-        const selectedRole = document.querySelector(
-            'input[name="login_role"]:checked'
-        ).value;
+      if (!identifier || !password) {
+        alert("Please enter your email/phone and password.");
+        return;
+      }
 
-        hideAllForms();
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+      const isPhone = /^(010|011|012|015)[0-9]{8}$/.test(identifier);
 
-        if (selectedRole === "student") {
-            studentForm.classList.remove("hidden");
-        }
+      if (!isEmail && !isPhone) {
+        alert("Please enter a valid email address or Egyptian phone number.");
+        return;
+      }
 
-        else if (selectedRole === "landlord") {
-            landlordForm.classList.remove("hidden");
-        }
-
-        else if (selectedRole === "admin") {
-            adminForm.classList.remove("hidden");
-        }
-
+      alert("Logged in successfully!");
     });
-
-    const backButtons = document.querySelectorAll(".back-to-login");
-
-    backButtons.forEach(button => {
-        button.addEventListener("click", showLoginForm);
-    });
-
-    const allForms = document.querySelectorAll("form");
-
-    allForms.forEach(form => {
-        form.addEventListener("submit", event => {
-            event.preventDefault();
-            alert("Form submitted successfully!");
-        });
-    });
-
-    const roleInputs = document.querySelectorAll(
-        'input[name="login_role"]'
-    );
-
-    roleInputs.forEach(radio => {
-        radio.addEventListener("change", toggleLoginInputs);
-    });
-
+  }
 });
-
-function toggleLoginInputs() {
-
-    const selectedRole = document.querySelector(
-        'input[name="login_role"]:checked'
-    ).value;
-
-    const identifierLabel = document.getElementById(
-        "login-identifier-label"
-    );
-
-    const identifierInput = document.getElementById(
-        "login-identifier"
-    );
-
-    if (selectedRole === "student") {
-        identifierLabel.textContent = "University Email";
-        identifierInput.type = "email";
-        identifierInput.placeholder = "student@university.edu.eg";
-    }
-    else if (selectedRole === "landlord") {
-        identifierLabel.textContent = "National ID(14 Digit number)";
-        identifierInput.type = "text";
-        identifierInput.placeholder = "Enter your national ID";
-    }
-
-    else if (selectedRole === "admin") {
-        identifierLabel.textContent = "Admin Username";
-        identifierInput.type = "text";
-        identifierInput.placeholder = "admin_username";
-    }
-}

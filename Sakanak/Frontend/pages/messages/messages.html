@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Messages | Sakanak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/messages/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../../../../index.html">Home</a></li>
+        <li><a href="../booking-student/booking-student.html">Booking</a></li>
+        <li><a href="../dashbord/explore.html">Explore</a></li>
+        <li><a href="../about/about.html">About Us</a></li>
+        <li><a href="#" class="active">Messages</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <button class="icon-btn" aria-label="Profile">
+          <i class="fa-solid fa-user"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-heading">
+        <h1>Messages</h1>
+        <p>Keep your rental conversation in Sakanak.</p>
+      </div>
+
+      <div class="messages-layout">
+        <!-- Conversations sidebar -->
+        <aside class="conversations-panel">
+          <h2 class="panel-title">Conversations</h2>
+
+          <label for="conversationSearch" class="search-label">
+            Search conversations
+          </label>
+          <input
+            id="conversationSearch"
+            class="search-input"
+            type="text"
+            placeholder="Search by name or listing"
+          />
+
+          <div class="conversations-list" id="conversationsList">
+            <button class="conversation-item active" type="button">
+              <span class="conv-name">Ahmed Mahmoud</span>
+              <span class="conv-meta">Dokki apartment · Today</span>
+            </button>
+
+            <button class="conversation-item" type="button">
+              <span class="conv-name">Sara Ali</span>
+              <span class="conv-meta">Abbassia apartment · 18 Aug</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Chat panel -->
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h2 class="chat-name">Ahmed Mahmoud</h2>
+              <p class="chat-subtitle">Landlord · Premium apartment — Dokki</p>
+            </div>
+            <span class="booking-badge">Pending booking</span>
+          </div>
+
+          <div class="privacy-notice">
+            <p class="privacy-title">Phone numbers stay private</p>
+            <p class="privacy-text">
+              Use in-app messages until a booking is confirmed.
+            </p>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <p class="chat-time">Today, 10:20</p>
+
+            <div class="bubble incoming">
+              Ahmed: Yes, there is a study desk in each room.
+            </div>
+
+            <div class="bubble outgoing">
+              You: Thanks. Is there a lift to the third floor?
+            </div>
+          </div>
+
+          <form class="message-form" id="messageForm">
+            <label for="messageInput" class="message-label">Message</label>
+            <input
+              id="messageInput"
+              class="message-input"
+              type="text"
+              placeholder="Write a message..."
+            />
+            <button type="submit" class="send-btn">Send message</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <div class="footer__col">
+          <h3 class="footer__title">Sakanak</h3>
+          <p class="footer__desc">
+            Comfortable and secure student housing designed to support your academic journey.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Navigation</h4>
+          <ul class="footer__list">
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="../booking-student/booking-student.html">Booking</a></li>
+            <li><a href="../booking-student/booking-student-status.html">My bookings</a></li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Information</h4>
+          <ul class="footer__list">
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Housing Rules</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Sakanak. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../../js/messages/main.js"></script>
+  </body>
+</html>

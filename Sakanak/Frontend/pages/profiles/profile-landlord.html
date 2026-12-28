@@ -10,148 +10,113 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../css/profile-landlord/style.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
+    <link rel="stylesheet" href="../../css/profile-landlord/style.css" />
   </head>
   <body>
-    <div class="navbar">
-      <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
-      </div>
+    <header class="navbar">
+      <a href="../../../../index.html" class="logo">
+        <img src="../../assets/images/logo.png" alt="Sakanak Logo" />
+      </a>
 
       <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../dashbord/explore.html">Explore</a>
-        </li>
-
-        <li>
-          <a href="../about/about.html">About Us</a>
-        </li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">My listings</a></li>
+        <li><a href="../booking-requests-landlord/booking-requests-landlord.html">Booking requests</a></li>
+        <li><a href="../dashbord/explore.html">Explore</a></li>
       </ul>
 
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Profile">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <a href="../login/login.html" class="logout-link">Log out</a>
       </div>
-
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
+    </header>
 
     <main class="main-content">
+      <!-- Profile card -->
       <section class="card profile-card">
         <div class="profile-actions">
-          <button class="btn-primary" type="button">Add property</button>
-          <button class="btn-edit" type="button">Edit Profile</button>
+          <a href="../property-add/property-add.html" class="btn-primary">Add property</a>
+          <a href="../profiles-edit/profile-edit-landlord.html" class="btn-edit">Edit Profile</a>
         </div>
 
         <div class="profile-info">
           <div class="name-row">
-            <span class="verified-badge">Verified</span>
-            <h1 class="profile-name">Mahmoud El Sayed Hassan</h1>
+            <span class="verified-badge">✓ Verified</span>
+            <h1 class="profile-name">Ahmed Mahmoud El Sayed</h1>
           </div>
-          <p class="profile-subtitle">
-            Property owner • National ID: 2990101XXXXXXXX
-          </p>
+          <p class="profile-subtitle">Property owner • ahmed.mahmoud@example.com</p>
           <div class="meta-row">
-            <span class="meta-item">Phone: 01112345678</span>
-            <span class="meta-item"
-              >Average rating: 4.8 / 5.0 (14 reviews)</span
-            >
+            <span class="meta-item"><i class="fa-solid fa-phone"></i> Phone: 01112345678</span>
+            <span class="meta-item"><i class="fa-solid fa-star" style="color:#f59e0b"></i> Average rating: 4.8 / 5.0 (14 reviews)</span>
           </div>
         </div>
 
         <div class="avatar">
-          <svg
-            viewBox="0 0 24 24"
-            width="48"
-            height="48"
-            fill="none"
-            stroke="#D97706"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="8" cy="15" r="4" />
-            <path d="M10.85 12.15 19 4" />
-            <path d="M18 5l3 3" />
-            <path d="M15 8l3 3" />
-          </svg>
+          <img src="../../assets/images/landlord-avatar.png" alt="Landlord avatar" />
         </div>
       </section>
 
+      <!-- New booking requests -->
       <section class="card">
         <div class="card-head">
           <span class="pending-pill">1 pending request</span>
           <h2 class="card-title">New booking requests</h2>
           <span class="icon-badge" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="#64748B"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="M3 7l9 6 9-6" />
-            </svg>
+            <i class="fa-regular fa-envelope"></i>
           </span>
         </div>
 
         <div class="request-list" id="requestList"></div>
       </section>
 
+      <!-- My listed properties -->
       <section class="card">
         <h2 class="section-title">My listed properties</h2>
         <div class="property-list" id="propertyList"></div>
+      </section>
+
+      <!-- Landlord tools -->
+      <section class="card">
+        <h2 class="section-title">Landlord tools</h2>
+        <div class="tools-row">
+          <button class="btn-primary btn-small" type="button">Estimate monthly rent</button>
+          <button class="btn-edit btn-small" type="button">Open messages</button>
+        </div>
       </section>
     </main>
 
     <footer class="footer" dir="ltr" lang="en">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
-            Comfortable and secure student housing designed to support your
-            academic journey.
+            Comfortable and secure student housing designed to support your academic journey.
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
           <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#rooms">Rooms &amp; Rates</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">My listings</a></li>
+            <li><a href="../booking-requests-landlord/booking-requests-landlord.html">Booking requests</a></li>
+            <li><a href="../property-add/property-add.html">Add property</a></li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
           <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#rules">Housing Rules</a></li>
-            <li><a href="#faq">FAQs</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#">Housing Rules</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
           </ul>
         </div>
       </div>
