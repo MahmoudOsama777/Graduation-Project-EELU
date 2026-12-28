@@ -3,7 +3,6 @@ using System.Data;
 
 namespace StudentHouseMarketPlaceDataAccessLayer.Data;
 
-
 public class StudentDTO
 {
     public StudentDTO(int Id, int UserID, DateTime Birthdate, string Governorate,
@@ -34,6 +33,7 @@ public class StudentDTO
 
 
 }
+
 public class StudentData
 {
     public static List<StudentDTO> GetAllStudentsData()
@@ -125,6 +125,48 @@ public class StudentData
                 throw new Exception(ex.Message);
             }
 
+        }
+    }
+
+    public static int RegisterStudentData(string fullName, string email, string phone,
+        string passwordHash, DateTime birthdate, string gender, string university,
+        string college, string governorate)
+    {
+        using (SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString))
+        {
+            string SP_Name = "SP_RegisterStudent";
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(SP_Name, connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@FullName", fullName);
+                    command.Parameters.AddWithValue("@Email", email);
+                    command.Parameters.AddWithValue("@Phone", phone);
+                    command.Parameters.AddWithValue("@PasswordHash", passwordHash);
+                    command.Parameters.AddWithValue("@Birthdate", birthdate);
+                    command.Parameters.AddWithValue("@Gender", gender);
+                    command.Parameters.AddWithValue("@University", university);
+                    command.Parameters.AddWithValue("@College", college);
+                    command.Parameters.AddWithValue("@Governorate", governorate);
+
+                    var outputIdParam = new SqlParameter("@StudentID", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+                    command.Parameters.Add(outputIdParam);
+
+                    connection.Open();
+                    command.ExecuteNonQuery();
+
+                    return (int)outputIdParam.Value;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
         }
     }
 

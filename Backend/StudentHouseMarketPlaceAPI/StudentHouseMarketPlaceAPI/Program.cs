@@ -8,7 +8,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://127.0.0.1:5500", "https://localhost:5118") // Your frontend origin
+        policy.WithOrigins("http://127.0.0.1:5500", "https://localhost:7018") // Your frontend origin
               .AllowAnyMethod()
               .AllowAnyHeader()
               .AllowCredentials(); // Required if sending cookies/auth
