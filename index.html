@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,74 +8,70 @@
       content="Find your ideal student home with Sakanak."
     />
     <title>Sakanak | Student Housing</title>
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="Sakanak/Frontend/css/booking/all.min.css" />
-    <link rel="stylesheet" href="Sakanak/Frontend/css/dashbord/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-    />
+    <link rel="stylesheet" href="Sakanak/Frontend/css/home/style.css" />
   </head>
+
   <body>
-    <!-- Main Navbar -->
-    <div class="navbar">
+    <!-- Navbar (updated dynamically by home.js based on role) -->
+    <header class="navbar">
       <div class="logo">
-        <img src="Sakanak/Frontend/assets/images/logo.png" alt="logo" />
+        <a href="index.html" aria-label="Sakanak home">
+          <img
+            src="Sakanak/Frontend/assets/images/logo.png"
+            alt="Sakanak logo"
+          />
+        </a>
       </div>
 
-      <ul class="nav-links">
-        <li>
-          <a href="index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="Sakanak/Frontend/pages/booking-student/booking-student.html"
-            >Booking</a
-          >
-        </li>
-
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="is-active">Home</a></li>
         <li>
           <a href="Sakanak/Frontend/pages/dashbord/explore.html">Explore</a>
         </li>
-
         <li>
           <a href="Sakanak/Frontend/pages/about/about.html">About Us</a>
         </li>
       </ul>
 
-      <a
-        href="Sakanak/Frontend/pages/notification/notification.html"
-        class="notification"
-      >
-        <i class="fa-solid fa-bell"></i>
-      </a>
-
-      <a
-        href="Sakanak/Frontend/pages/profiles/profile-student.html"
-        class="user"
-      >
-        <i class="fa-solid fa-user"></i>
-      </a>
-    </div>
+      <div class="nav-right" id="navRight">
+        <a
+          href="Sakanak/Frontend/pages/login/login.html"
+          class="nav-text-link"
+        >
+          Log in
+        </a>
+        <a
+          href="Sakanak/Frontend/pages/register/register.html"
+          class="nav-text-link"
+        >
+          Create account
+        </a>
+      </div>
+    </header>
 
     <main>
+      <!-- Hero Section -->
       <section class="hero-section">
         <div class="trust-pill">
-          <span>✦</span> Trusted monthly student housing in Egypt
+          <span aria-hidden="true">✦</span>
+          <span>Trusted monthly student housing in Egypt</span>
         </div>
+
         <h1>
-          Find your ideal<br />student home<br /><span
-            >Safe and AI-powered</span
-          >
+          Find your ideal<br />
+          student home<br />
+          <span class="hero-accent">Safe and AI-powered</span>
         </h1>
+
         <p class="hero-description">
-          Explore rooms near your university, meet your roommates, and book
-          directly with verified<br class="desktop-break" />
-          owners.
+          Explore rooms near your university, compare amenities and request a
+          monthly booking.
         </p>
 
         <form
@@ -85,8 +81,23 @@
           method="get"
         >
           <button class="find-btn" type="submit">
-            Find housing <span>⌕</span>
+            <span>Find housing</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
           </button>
+
           <label class="search-control">
             <span>MONTHLY BUDGET (EGP)</span>
             <select name="budget" aria-label="Monthly budget">
@@ -97,6 +108,7 @@
               <option value="10000">Up to 10,000 EGP</option>
             </select>
           </label>
+
           <label class="search-control">
             <span>ROOM TYPE</span>
             <select name="type" aria-label="Room type">
@@ -106,6 +118,7 @@
               <option value="triple">Triple</option>
             </select>
           </label>
+
           <label class="search-control">
             <span>MAX. CAMPUS DISTANCE</span>
             <select name="distance" aria-label="Maximum campus distance">
@@ -115,193 +128,323 @@
               <option value="5">Up to 5 km</option>
             </select>
           </label>
-          <label class="search-control">
-            <span>AREA / UNIVERSITY</span>
-            <select name="area" aria-label="Area or university">
-              <option value="">Cairo University</option>
-              <option value="cairo">Cairo University</option>
-              <option value="ain-shams">Ain Shams University</option>
-              <option value="mansoura">Mansoura University</option>
-            </select>
-          </label>
         </form>
       </section>
-      <section class="ai-band" id="about">
+
+      <!-- AI Housing Assistant Band -->
+      <section class="ai-band" id="ai-assistant">
         <div class="ai-inner">
           <div class="chat-preview">
             <div class="chat-topline">
-              <span>UNITSHELTER AI IS READY TO HELP</span><i></i>
+              <span>SAKANAK AI IS READY TO HELP</span>
+              <i class="status-dot" aria-hidden="true"></i>
             </div>
+
             <div class="chat-message">
-              “For your EGP 3,000 budget and medical studies, try ‘Roommates
-              Housing – Dekki’ just 1.2 km away, with 100 Mbps Wi-Fi. Only 1
-              spot left!”
+              <p id="aiMessageText">
+                For your 3,000 EGP budget, try “Roommates Housing – Dokki” just
+                1.2 km away, with 100 Mbps Wi-Fi. Only 1 spot left!
+              </p>
+              <span class="chat-rec-label" id="aiBadge">
+                Example recommendation: ✨
+              </span>
             </div>
-            <div class="chat-bottom">
-              <button type="button" class="ask-ai-btn">Ask AI</button>
-              <span>Ask about housing or amenities...</span>
-            </div>
+
+            <form class="chat-bottom" id="aiPromptForm" novalidate>
+              <button type="submit" class="ask-ai-btn" id="aiActionBtn">
+                Sign in
+              </button>
+              <input
+                type="text"
+                id="aiPromptInput"
+                class="chat-input"
+                placeholder="Sign in as a student to ask about housing or FAQs."
+                aria-label="Ask AI housing assistant"
+                readonly
+              />
+            </form>
           </div>
+
           <div class="ai-copy">
             <span class="ai-label">✦ AI Housing Assistant</span>
-            <h2>
-              Ask naturally. Get instant,<br />
-              detailed recommendations!
-            </h2>
-            <p>
-              Our AI analyzes your needs, budget, and preferred distance to
-              recommend the best housing and explain why it fits.
+            <h2 id="aiTitle">See what the AI housing assistant can do</h2>
+            <p id="aiDesc">
+              Students can ask about recorded listings and FAQs, or get ranked
+              suggestions based on saved preferences.
             </p>
-            <div class="suggestion">
-              “Near Cairo Engineering, under 3,500, fast Wi-Fi”
-            </div>
-            <div class="suggestion">
-              “Best women's housing with a gym in Maadi?”
+            <div class="suggestions-list" id="aiSuggestions">
+              <button
+                type="button"
+                class="suggestion"
+                data-prompt="Near Cairo Engineering, under 3,500, fast Wi-Fi"
+              >
+                “Near Cairo Engineering, under 3,500, fast Wi-Fi”
+              </button>
+              <button
+                type="button"
+                class="suggestion"
+                data-prompt="Best women's housing with a lift in Nasr City?"
+              >
+                “Best women's housing with a lift in Nasr City?”
+              </button>
             </div>
           </div>
         </div>
       </section>
-      <section class="available-section">
+
+      <!-- Available Housing Section -->
+      <section class="available-section" id="rooms">
         <div class="available-heading">
           <div class="sort-mini">
-            <label for="homeSort">Sort by:</label>
             <select id="homeSort" aria-label="Sort housing">
               <option value="low">Lowest price</option>
               <option value="high">Highest price</option>
               <option value="rating">Highest rating</option>
             </select>
+            <label for="homeSort">Sort by:</label>
           </div>
-          <div>
+
+          <div class="available-title-block">
             <h2>Housing available now</h2>
             <p>Capacity and availability update automatically</p>
           </div>
         </div>
 
         <div class="home-properties" id="homeProperties">
+          <!-- Card 1: Unavailable -->
           <article
-            class="property-card home-property"
+            class="property-card"
             data-price="5200"
             data-rating="4.7"
             data-type="single"
             data-distance="0.3"
-            data-area="mansoura"
+            data-available="false"
           >
             <div class="property-photo">
               <img
                 src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
-                alt="Modern furnished studio apartment"
+                alt="Luxury studio near Mansoura University"
               />
               <span class="status-tag unavailable">Full (Unavailable)</span>
             </div>
+
             <div class="property-body">
               <div class="property-meta">
-                <span class="rating">★ 4.7</span
-                ><span class="owner"
-                  >Eng. Karim Hassan <b> K.H </b
-                  ><small>Verified owner</small></span
-                >
+                <div class="rating-wrap">
+                  <span class="rating">★ 4.7</span>
+                </div>
+                <div class="owner-wrap">
+                  <div class="owner-text">
+                    <strong>Eng. Karim Hassan</strong>
+                    <small>Verified owner</small>
+                  </div>
+                  <span class="owner-avatar avatar-slate" aria-hidden="true">
+                    KH
+                  </span>
+                </div>
               </div>
+
               <h3>Luxury studio near Mansoura University</h3>
               <p class="location">📍 University District, Mansoura • 0.3 km</p>
+
               <div class="unavailable-note">
-                ● Fully booked. Not accepting new requests.
+                <span aria-hidden="true">●</span>
+                <span>Fully booked. Not accepting new requests.</span>
               </div>
             </div>
           </article>
 
+          <!-- Card 2: Women's Housing -->
           <article
-            class="property-card home-property"
+            class="property-card"
             data-price="4500"
             data-rating="4.9"
             data-type="single"
             data-distance="1.5"
-            data-area="ain-shams"
+            data-available="true"
           >
             <div class="property-photo">
               <img
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
-                alt="Bright furnished women's student apartment"
+                alt="Quiet, equipped women's housing near Ain Shams Medicine"
               />
               <span class="gender-tag">♀ Female students</span>
               <span class="status-tag available">Available (single)</span>
             </div>
+
             <div class="property-body">
               <div class="property-meta">
-                <span class="rating">★ 4.9</span
-                ><span class="owner"
-                  >✓ Dr. Sara Ali <b>Dr.S</b><small>Verified owner</small></span
-                >
+                <div class="rating-wrap">
+                  <span class="reviews-count">(20 reviews)</span>
+                  <span class="rating">★ 4.9</span>
+                </div>
+                <div class="owner-wrap">
+                  <div class="owner-text">
+                    <strong>✓ Dr. Sara Ali</strong>
+                    <small>Verified owner</small>
+                  </div>
+                  <span class="owner-avatar avatar-rose" aria-hidden="true">
+                    Dr.S
+                  </span>
+                </div>
               </div>
+
               <h3>Quiet, equipped women’s housing near Ain Shams Medicine</h3>
               <p class="location">📍 Abbassia, Cairo • 1.5 km from campus</p>
-              <div class="amenities">
-                <span>▦ Floor 2</span><span>🚀 200 Mbps</span
-                ><span>🛏 2 single rooms</span>
+
+              <div class="amenities" id="facilities">
+                <div class="amenity-box">
+                  <span class="amenity-label">Access</span>
+                  <span class="amenity-val">▦ Floor 2 (no lift)</span>
+                </div>
+                <div class="amenity-box">
+                  <span class="amenity-label">Internet</span>
+                  <span class="amenity-val">🚀 200 Mbps</span>
+                </div>
+                <div class="amenity-box">
+                  <span class="amenity-label">Rooms &amp; capacity</span>
+                  <span class="amenity-val">🛏 2 single rooms</span>
+                </div>
               </div>
-              <div class="property-bottom">
-                <a href="details.html?id=2">Details →</a
-                ><span class="residents">♟ Residents: 1 student</span>
+
+              <div class="property-links-row">
+                <a
+                  href="Sakanak/Frontend/pages/house-details/general-details.html"
+                  class="details-link"
+                >
+                  Details &rarr;
+                </a>
+                <span
+                  class="residents"
+                  data-residents-guest="Residents: 1 student"
+                  data-residents-auth="Residents: 1 student (Pharmacy)"
+                >
+                  ♟ Residents: 1 student
+                </span>
               </div>
-              <div class="price"><strong>4,500</strong> EGP / month</div>
+
+              <div class="price-row">
+                <a
+                  href="Sakanak/Frontend/pages/house-details/student-details.html"
+                  class="book-btn"
+                  hidden
+                >
+                  Book housing
+                </a>
+                <div class="price">
+                  <strong>4,500</strong>
+                  <span>EGP / month</span>
+                </div>
+              </div>
             </div>
           </article>
 
+          <!-- Card 3: Men's Housing -->
           <article
-            class="property-card home-property"
+            class="property-card"
             data-price="3200"
             data-rating="4.8"
             data-type="double"
             data-distance="0.8"
-            data-area="cairo"
+            data-available="true"
           >
             <div class="property-photo">
               <img
                 src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=85"
-                alt="Modern shared student room with bunk beds"
+                alt="Premium apartment near the faculty complex"
               />
               <span class="gender-tag">♂ Male students</span>
               <span class="status-tag available">Available (2 spots)</span>
             </div>
+
             <div class="property-body">
               <div class="property-meta">
-                <span class="rating">★ 4.8</span
-                ><span class="owner"
-                  >✓ Ahmed Mahmoud <b>AM</b><small>Verified owner</small></span
-                >
+                <div class="rating-wrap">
+                  <span class="reviews-count">(12 reviews)</span>
+                  <span class="rating">★ 4.8</span>
+                </div>
+                <div class="owner-wrap">
+                  <div class="owner-text">
+                    <strong>✓ Ahmed Mahmoud</strong>
+                    <small>Verified owner</small>
+                  </div>
+                  <span class="owner-avatar avatar-indigo" aria-hidden="true">
+                    AM
+                  </span>
+                </div>
               </div>
+
               <h3>Premium apartment near the faculty complex</h3>
               <p class="location">
-                📍 Dokki, Giza • 0.8 km from Cairo University
+                from Cairo University • 0.8 km • 📍 Dokki, Giza
               </p>
+
               <div class="amenities">
-                <span>▦ Floor 3 (lift)</span><span>🚀 100 Mbps</span
-                ><span>🛏 2 twin rooms</span>
+                <div class="amenity-box">
+                  <span class="amenity-label">Access</span>
+                  <span class="amenity-val">▦ Floor 3 (lift)</span>
+                </div>
+                <div class="amenity-box">
+                  <span class="amenity-label">Internet</span>
+                  <span class="amenity-val">🚀 100 Mbps</span>
+                </div>
+                <div class="amenity-box">
+                  <span class="amenity-label">Rooms &amp; capacity</span>
+                  <span class="amenity-val">🛏 3 twin rooms</span>
+                </div>
               </div>
-              <div class="property-bottom">
-                <a href="details.html?id=3">Details →</a
-                ><span class="residents">♟ Residents: 4 students</span>
+
+              <div class="property-links-row">
+                <a
+                  href="Sakanak/Frontend/pages/house-details/general-details.html"
+                  class="details-link"
+                >
+                  Details &rarr;
+                </a>
+                <span
+                  class="residents"
+                  data-residents-guest="Residents: 4 students"
+                  data-residents-auth="Residents: 4 students"
+                >
+                  ♟ Residents: 4 students
+                </span>
               </div>
-              <div class="price"><strong>3,200</strong> EGP / month</div>
+
+              <div class="price-row">
+                <a
+                  href="Sakanak/Frontend/pages/house-details/student-details.html"
+                  class="book-btn"
+                  hidden
+                >
+                  Book housing
+                </a>
+                <div class="price">
+                  <strong>3,200</strong>
+                  <span>EGP / month</span>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- BOOKING STEPS -->
-      <section class="booking-steps-section">
+      <!-- Booking Steps (Visible ONLY for guest / Home_Main) -->
+      <section class="booking-steps-section" id="bookingStepsSection">
         <div class="section-title">
-          <h2>How does timed booking work?</h2>
+          <h2>How does monthly booking work?</h2>
           <p>A fair booking system that protects students and housing owners</p>
         </div>
+
         <div class="booking-steps">
           <article class="booking-step step-review">
             <span class="step-number">4</span>
             <h3>Review (Completed)</h3>
             <p>
-              After your rental ends, you can review the housing, the owner, and
-              even...
+              After your stay ends, rate the housing, landlord and eligible
+              roommates.
             </p>
           </article>
+
           <article class="booking-step step-payment">
             <span class="step-number">3</span>
             <h3>Payment (Confirmed)</h3>
@@ -310,6 +453,7 @@
               for the rental period.
             </p>
           </article>
+
           <article class="booking-step step-owner">
             <span class="step-number">2</span>
             <h3>Owner approval (Accepted)</h3>
@@ -318,6 +462,7 @@
               payment.
             </p>
           </article>
+
           <article class="booking-step step-apply">
             <span class="step-number">1</span>
             <h3>Apply (Pending)</h3>
@@ -329,9 +474,10 @@
         </div>
       </section>
     </main>
+
+    <!-- Footer (updated dynamically by home.js based on role) -->
     <footer class="footer" dir="ltr" lang="en">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
@@ -340,22 +486,26 @@
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
-          <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
+          <ul class="footer__list" id="footerNavList">
+            <li><a href="index.html">Home</a></li>
             <li><a href="#rooms">Rooms &amp; Rates</a></li>
             <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li>
+              <a href="Sakanak/Frontend/pages/register/register.html">
+                Apply Now
+              </a>
+            </li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
-          <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
+          <ul class="footer__list" id="footerInfoList">
+            <li>
+              <a href="Sakanak/Frontend/pages/about/about.html">About Us</a>
+            </li>
             <li><a href="#rules">Housing Rules</a></li>
             <li><a href="#faq">FAQs</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>
@@ -367,7 +517,7 @@
         <p>© 2026 Sakanak. All rights reserved.</p>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="Sakanak/Frontend/js/dashbord/main.js" defer></script>
+
+    <script src="Sakanak/Frontend/js/home/home.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Report a suspected fake housing listing on Sakanak."
+    />
+    <title>Report Listing | Sakanak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/report/style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <a href="../../../../index.html?role=student" aria-label="Sakanak home">
+          <img src="../../assets/images/logo.png" alt="Sakanak logo" />
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="../../../../index.html?role=student">Home</a></li>
+        <li><a href="../booking-student/booking-student.html">Booking</a></li>
+        <li><a href="../dashbord/explore.html">Explore</a></li>
+        <li><a href="../about/about.html">About Us</a></li>
+        <li><a href="#messages">Messages</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a
+          href="../notification/notification.html"
+          class="nav-icon-btn"
+          aria-label="Notifications"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2a6 6 0 0 0-6 6v3.59l-1.71 1.7A1 1 0 0 0 5 15h14a1 1 0 0 0 .71-1.71L18 11.59V8a6 6 0 0 0-6-6Zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Z"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="../profiles/profile-student.html"
+          class="nav-icon-btn"
+          aria-label="Profile"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1c0-2.76-3.58-5-8-5Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="report-container">
+      <div class="report-wrapper">
+        <div class="page-heading">
+          <h1>Report a suspected fake listing</h1>
+          <p>
+            Reports go to administrators for review. The listing stays visible
+            unless an administrator removes it.
+          </p>
+        </div>
+
+        <section class="report-card" aria-labelledby="listingTitle">
+          <div class="listing-summary">
+            <h2 id="listingTitle">Nasr City studio</h2>
+            <p id="listingMeta">Nasr City, Cairo · Listed at 2,800 EGP/month</p>
+          </div>
+
+          <form id="reportForm" novalidate>
+            <div class="field-group">
+              <label for="reportReason">Reason</label>
+              <input
+                type="text"
+                id="reportReason"
+                name="reason"
+                class="field-control"
+                value="Suspected fake listing"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="reportDetails">What seems wrong?</label>
+              <textarea
+                id="reportDetails"
+                name="details"
+                class="field-control field-textarea"
+                rows="4"
+                placeholder="Describe what made this listing look fake."
+                required
+              ></textarea>
+            </div>
+
+            <p class="form-error" id="reportError" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submitReportBtn">
+                Submit report
+              </button>
+              <a
+                href="../house-details/student-details.html"
+                class="btn-secondary"
+                id="backToListingBtn"
+              >
+                Back to listing
+              </a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Success Confirmation Modal -->
+    <div
+      class="modal-overlay"
+      id="reportSuccessModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reportSuccessTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <span class="modal-badge">Sent for review</span>
+        <h2 id="reportSuccessTitle">Report submitted</h2>
+        <p id="reportSuccessSummary"></p>
+        <div class="modal-actions">
+          <a
+            href="../dashbord/explore.html"
+            class="btn-modal-secondary"
+          >
+            Explore housing
+          </a>
+          <a
+            href="../house-details/student-details.html"
+            class="btn-modal-primary"
+            id="modalBackBtn"
+          >
+            Back to listing
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" dir="ltr" lang="en">
+      <div class="footer__container">
+        <div class="footer__col">
+          <h3 class="footer__title">Sakanak</h3>
+          <p class="footer__desc">
+            Comfortable and secure student housing designed to support your
+            academic journey.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Navigation</h4>
+          <ul class="footer__list">
+            <li><a href="../../../../index.html?role=student">Home</a></li>
+            <li>
+              <a href="../booking-student/booking-student.html">Booking</a>
+            </li>
+            <li>
+              <a href="../booking-student/booking-student.html">My bookings</a>
+            </li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Information</h4>
+          <ul class="footer__list">
+            <li><a href="../about/about.html">About Us</a></li>
+            <li><a href="#rules">Housing Rules</a></li>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Sakanak. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../../js/report/report.js" defer></script>
+  </body>
+</html>

@@ -1,122 +1,126 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sakank - About Us</title>
+    <title>About Us | Sakanak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../../css/about/style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-    />
   </head>
   <body>
-    <div class="navbar">
+    <!-- Main Navbar -->
+    <header class="navbar">
       <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
+        <a href="../../../../index.html" aria-label="Sakanak home">
+          <img src="../../assets/images/logo.png" alt="Sakanak logo" />
+        </a>
       </div>
+
       <ul class="nav-links">
         <li>
           <a href="../../../../index.html">Home</a>
         </li>
-
-        <li>
-          <a href="../booking-student/booking-student.html">Booking</a>
-        </li>
-
         <li>
           <a href="../dashbord/explore.html">Explore</a>
         </li>
-
         <li>
-          <a href="../about/about.html">About Us</a>
+          <a href="about.html" class="active">About Us</a>
         </li>
       </ul>
 
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
+      <div class="auth-links">
+        <a href="../login/login.html" class="login-link">Log in</a>
+        <a href="../register/register.html" class="register-link"
+          >Create account</a
+        >
       </div>
+    </header>
 
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
-
-    <div class="hero">
-      <div class="badge">Egypt's leading student housing platform</div>
-      <h1>
-        Reshaping <span class="highlight">student housing</span><br />for
-        students and landlords
-      </h1>
-      <p>
-        A complete digital platform connecting students away from home with
-        verified landlords, with AI-powered search and secure booking and
-        management.
-      </p>
-    </div>
-
-    <section class="features">
-      <div class="card">
-        <div class="icon-box icon-purple">
-          <img src="../../assets/images/robot.png" alt="AI Icon" />
-        </div>
-        <h3>Artificial intelligence</h3>
+    <!-- Main Content -->
+    <main class="about-main">
+      <section class="hero">
+        <div class="badge">Student housing in Egypt</div>
+        <h1>
+          Reshaping <span class="highlight">student housing</span><br />for
+          students and landlords
+        </h1>
         <p>
-          Our AI assistant considers your budget, campus distance, and internet
-          speed to recommend the best fit instantly.
+          Find and compare student housing, request a monthly booking and chat
+          with landlords. Payments and refunds are simulated.
         </p>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="icon-box icon-green">
-          <img src="../../assets/images/shield.png" alt="Safety Icon" />
+      <section class="features">
+        <article class="card">
+          <div class="card-icon">
+            <div class="icon-box icon-purple">
+              <img src="../../assets/images/robot.png" alt="AI Icon" />
+            </div>
+          </div>
+          <h3>Artificial intelligence</h3>
+          <p>
+            Ask for listings or platform FAQs. Recommendations use recorded
+            housing details and your saved preferences.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <div class="icon-box icon-green">
+              <img src="../../assets/images/shield.png" alt="Safety Icon" />
+            </div>
+          </div>
+          <h3>Safety &amp; verification</h3>
+          <p>
+            Admins may verify landlords after they've published multiple
+            listings. Report suspicious housing directly from a listing.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <div class="icon-box icon-blue">
+              <img src="../../assets/images/dart.png" alt="Vision Icon" />
+            </div>
+          </div>
+          <h3>Our vision</h3>
+          <p>
+            Safe, comfortable, and transparent housing for every student away
+            from home, without the hassle of traditional house hunting.
+          </p>
+        </article>
+      </section>
+
+      <section class="stats-wrapper">
+        <div class="stats-bar">
+          <div class="stat">
+            <h2>km</h2>
+            <p>Accurate campus distances</p>
+          </div>
+          <div class="stat">
+            <h2>EGP</h2>
+            <p>Affordable prices &amp; budgets</p>
+          </div>
+          <div class="stat">
+            <h2>1–9</h2>
+            <p>Whole months per rental</p>
+          </div>
+          <div class="stat">
+            <h2>Verified</h2>
+            <p>Badge appears on approved profiles</p>
+          </div>
         </div>
-        <h3>Safety & verification</h3>
-        <p>
-          We protect our community by reviewing and verifying landlords'
-          national IDs before allowing them to list properties.
-        </p>
-      </div>
+      </section>
+    </main>
 
-      <div class="card">
-        <div class="icon-box icon-blue">
-          <img src="../../assets/images/dart.png" alt="Vision Icon" />
-        </div>
-        <h3>Our vision</h3>
-        <p>
-          Safe, comfortable, and transparent housing for every student away from
-          home, without the hassle of traditional house hunting.
-        </p>
-      </div>
-    </section>
-
-    <section class="stats-bar">
-      <div class="stat">
-        <h2>Km</h2>
-        <p>Accurate campus distances</p>
-      </div>
-      <div class="stat">
-        <h2>EGP</h2>
-        <p>Affordable prices & budgets</p>
-      </div>
-      <div class="stat">
-        <h2>24/7</h2>
-        <p>AI support & assistant</p>
-      </div>
-      <div class="stat">
-        <h2>100%</h2>
-        <p>Officially verified landlords</p>
-      </div>
-    </section>
-
-    <link rel="stylesheet" href="style.css" />
+    <!-- Footer -->
     <footer class="footer" dir="ltr" lang="en">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
@@ -125,22 +129,20 @@
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
           <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#rooms">Rooms &amp; Rates</a></li>
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="../dashbord/explore.html">Rooms &amp; Rates</a></li>
             <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="../register/register.html">Apply Now</a></li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
           <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
+            <li><a href="about.html">About Us</a></li>
             <li><a href="#rules">Housing Rules</a></li>
             <li><a href="#faq">FAQs</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>

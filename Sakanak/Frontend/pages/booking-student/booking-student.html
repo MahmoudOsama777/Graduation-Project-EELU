@@ -1,116 +1,337 @@
-<html>
+<!doctype html>
+<html lang="en" dir="ltr">
   <head>
-    <title>My Booking Page</title>
-    <link rel="stylesheet" href="../../css/booking/bootstrap.min.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings | Sakanak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../../css/booking/stylesheet.css" />
-    <link rel="stylesheet" href="../../css/booking/all.min.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-    />
   </head>
 
   <body class="page2">
-    <div class="header-container">
-      <div class="navbar">
-        <div class="logo">
-          <img src="../../assets/images/logo.png" alt="logo" />
-        </div>
-
-        <ul class="nav-links">
-          <li>
-            <a href="../../../../index.html">Home</a>
-          </li>
-
-          <li>
-            <a href="../booking-student/booking-student.html">Booking</a>
-          </li>
-
-          <li>
-            <a href="../dashbord/explore.html">Explore</a>
-          </li>
-
-          <li>
-            <a href="../about/about.html">About Us</a>
-          </li>
-        </ul>
-
-        <div class="notification">
-          <i class="fa-solid fa-bell"></i>
-        </div>
-
-        <div class="user">
-          <i class="fa-solid fa-user"></i>
-        </div>
+    <!-- Main Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <a href="../../../../index.html" aria-label="Sakanak home">
+          <img src="../../assets/images/logo.png" alt="Sakanak logo" />
+        </a>
       </div>
 
-      <div class="payment-con">
-        <div class="payment-father">
-          <div class="mng-con">
-            <h2>Manage bookings & payments</h2>
-            <p>
-              Track your housing booking: Pending, Accepted, Confirmed, or
-              Completed, under platform rules.
+      <ul class="nav-links">
+        <li>
+          <a href="../../../../index.html">Home</a>
+        </li>
+        <li>
+          <a href="booking-student.html" class="active">Booking</a>
+        </li>
+        <li>
+          <a href="../dashbord/explore.html">Explore</a>
+        </li>
+        <li>
+          <a href="../about/about.html">About Us</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a
+          href="../notification/notification.html"
+          class="nav-icon-btn"
+          aria-label="Notifications"
+          title="Notifications"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2a2 2 0 0 0-2 2v.29C7.03 5.12 5 7.82 5 11v4.29l-1.71 1.7A1 1 0 0 0 4 19h16a1 1 0 0 0 .71-1.71L19 15.29V11c0-3.18-2.03-5.88-5-6.71V4a2 2 0 0 0-2-2Zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Z"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="#account"
+          class="nav-icon-btn"
+          aria-label="Account profile"
+          title="Account"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1c0-2.76-3.58-5-8-5Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="bookings-page">
+      <div class="bookings-container">
+        <div class="bookings-header">
+          <p class="breadcrumb">STUDENT / BOOKINGS</p>
+          <h1>My bookings</h1>
+          <p class="page-subtitle">
+            Track your active booking, simulated payments, and past stays. Only
+            one booking can be active at a time.
+          </p>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div
+          class="toast-banner"
+          id="bookingToast"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Active Booking Card -->
+        <section class="booking-card" aria-labelledby="activeBookingTitle">
+          <div class="booking-status-row">
+            <span class="badge-confirmed" id="activeStatusBadge">Confirmed</span>
+            <span class="booking-eyebrow" id="activeBookingLabel"
+              >ACTIVE BOOKING</span
+            >
+          </div>
+
+          <h2 class="booking-title" id="activeBookingTitle">
+            Premium apartment near the faculty complex
+          </h2>
+          <p class="booking-meta">Dokki, Giza · Ahmed Mahmoud · Place 2A</p>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <span class="detail-label">Start date</span>
+              <strong class="detail-value">1 September 2026</strong>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Rental period</span>
+              <strong class="detail-value">3 months</strong>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Monthly rent</span>
+              <strong class="detail-value">3,200 EGP</strong>
+            </div>
+          </div>
+
+          <div class="payment-box" id="paymentBox">
+            <h3 id="paymentTitle">Simulated payment successful</h3>
+            <p id="paymentText">
+              Transaction SIM-20260820-014 · 9,600 EGP · 20 August 2026. No
+              money was transferred.
             </p>
           </div>
 
-          <div class="bookingdetails">
-            <div class="d1">
-              <div class="three">
-                <h2 style="color: #4f46e5">3,200</h2>
-                <p>EGP/ month</p>
-              </div>
+          <div class="booking-actions">
+            <button type="button" class="btn-soft-indigo" id="messageBtn">
+              Message landlord
+            </button>
+            <button type="button" class="btn-soft-danger" id="cancelBookingBtn">
+              Cancel booking
+            </button>
+            <a
+              href="../dashbord/explore.html"
+              class="btn-soft-indigo"
+              id="browseMoreBtn"
+              hidden
+            >
+              Explore housing
+            </a>
+          </div>
+        </section>
 
-              <div class="threeright">
-                <p class="bs">
-                  <strong>Booking status</strong>: Confirmed (payment
-                  successful)
-                </p>
-                <p class="pre">
-                  <b>Premium apartment near the faculty complex</b>
-                </p>
-                <p class="dok">
-                  📍 Dokki, Giza • Owner: Ahmed Mahmoud (Verified ✓)
-                </p>
-              </div>
+        <!-- Booking History Card -->
+        <section class="history-card" aria-labelledby="historyTitle">
+          <h2 class="history-title" id="historyTitle">Booking history</h2>
+
+          <div class="history-item">
+            <div class="history-info">
+              <h3>Campus flat · Abbassia</h3>
+              <p>1 May–31 July 2026</p>
             </div>
 
-            <div class="Tdivs-father">
-              <div class="stat">
-                <p>Simulated payment status</p>
-                <h2><b>Paid successfully</b></h2>
-              </div>
-              <div class="rental">
-                <p>Rental period (full months)</p>
-                <h2><b>6 months</b></h2>
-              </div>
-              <div class="month">
-                <p>Rental start date</p>
-                <h2><b>1 September 2026</b></h2>
-              </div>
-            </div>
-
-            <div class="cancel-item">
-              <div><a href="">Cancel booking & refund fees</a></div>
-              <div>
-                <p>
-                  Note: Your spot was held when you applied. The 48-hour window
-                  began on owner approval, and payment was confirmed.
-                </p>
-              </div>
+            <div class="history-actions">
+              <span class="badge-confirmed">Completed</span>
+              <button type="button" class="btn-soft-indigo btn-sm" id="rateBtn">
+                Rate your stay
+              </button>
             </div>
           </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Message Landlord Modal -->
+    <div
+      class="modal-overlay"
+      id="messageModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="messageModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="messageModalTitle">Message Ahmed Mahmoud</h2>
+        <p>
+          Send a quick question about
+          <strong>Premium apartment near the faculty complex</strong>.
+        </p>
+        <form id="messageForm" novalidate>
+          <textarea
+            id="messageInput"
+            class="modal-textarea"
+            rows="4"
+            placeholder="Write your message here..."
+            required
+          ></textarea>
+          <p class="modal-error" id="messageError" role="alert" hidden></p>
+          <div class="modal-actions">
+            <button type="button" class="btn-keep" id="closeMessageModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-modal-primary">
+              Send message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Cancel Booking Confirmation Modal -->
+    <div
+      class="modal-overlay"
+      id="cancelBookingModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancelBookingModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="cancelBookingModalTitle">Cancel confirmed booking?</h2>
+        <p>
+          Cancelling <strong>Premium apartment near the faculty complex</strong>
+          will release Place 2A and trigger a simulated refund of
+          <strong>9,600 EGP</strong>. No real money will be transferred.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn-keep" id="keepBookingBtn">
+            Keep booking
+          </button>
+          <button
+            type="button"
+            class="btn-confirm-cancel"
+            id="confirmCancelBookingBtn"
+          >
+            Yes, cancel &amp; refund
+          </button>
         </div>
       </div>
     </div>
 
+    <!-- Rate Your Stay Modal -->
+    <div
+      class="modal-overlay"
+      id="ratingModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ratingModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="ratingModalTitle">Rate your stay</h2>
+        <p>
+          How was your stay at <strong>Campus flat · Abbassia</strong> (1
+          May–31 July 2026)?
+        </p>
+        <form id="ratingForm" novalidate>
+          <div
+            class="star-rating"
+            id="starRating"
+            role="group"
+            aria-label="Choose rating from 1 to 5 stars"
+          >
+            <button
+              type="button"
+              class="star-btn"
+              data-value="1"
+              aria-label="1 star"
+              aria-pressed="false"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="star-btn"
+              data-value="2"
+              aria-label="2 stars"
+              aria-pressed="false"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="star-btn"
+              data-value="3"
+              aria-label="3 stars"
+              aria-pressed="false"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="star-btn"
+              data-value="4"
+              aria-label="4 stars"
+              aria-pressed="false"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="star-btn"
+              data-value="5"
+              aria-label="5 stars"
+              aria-pressed="false"
+            >
+              ★
+            </button>
+          </div>
+          <p class="modal-error" id="ratingError" role="alert" hidden></p>
+          <textarea
+            id="reviewInput"
+            class="modal-textarea"
+            rows="3"
+            placeholder="Share a short review (optional)..."
+          ></textarea>
+          <div class="modal-actions">
+            <button type="button" class="btn-keep" id="closeRatingModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-modal-primary">
+              Submit rating
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="footer" dir="ltr" lang="en">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
@@ -119,22 +340,20 @@
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
           <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#rooms">Rooms &amp; Rates</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="booking-student.html">Booking</a></li>
+            <li><a href="booking-student.html">My bookings</a></li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
           <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
+            <li><a href="../about/about.html">About Us</a></li>
             <li><a href="#rules">Housing Rules</a></li>
             <li><a href="#faq">FAQs</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>
