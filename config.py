@@ -1,8 +1,7 @@
 DEFAULT_WEIGHTS = {   #  30 + 25 + 15 + 15 + 15 = 100%
-    "budget": 30,
-    "distance": 25,
-    "internet": 15,
-    "transportation": 15,
+    "budget": 35,
+    "distance": 30,
+    "internet": 20,
     "room_type": 15
 }
 
@@ -17,6 +16,5 @@ CRITERIA = [
     "budget",
     "distance",
     "internet",
-    "transportation",
     "room_type"
 ]
