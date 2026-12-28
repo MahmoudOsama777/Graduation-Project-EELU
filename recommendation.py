@@ -1,7 +1,7 @@
 
 def calculate_final_score(scores, weights):
 
-    # Calculate total weight of available criteria
+   
     available_weight = sum(weights[criterion] for criterion in scores)
 
     if available_weight == 0:
@@ -11,7 +11,7 @@ def calculate_final_score(scores, weights):
 
     for criterion in scores:
 
-        # Normalize weights based on available criteria
+
         normalized_weight = (
             weights[criterion] / available_weight
         ) * 100
@@ -30,7 +30,7 @@ def generate_explanation(scores):
     strengths = []
     weaknesses = []
 
-    # Budget
+ 
     if "budget" in scores:
         if scores["budget"] >= 80:
             strengths.append("Excellent budget fit")
@@ -41,7 +41,7 @@ def generate_explanation(scores):
         else:
             weaknesses.append("Significantly over budget")
 
-    # Distance
+
     if "distance" in scores:
         if scores["distance"] >= 80:
             strengths.append("Very close to your university")
@@ -50,7 +50,6 @@ def generate_explanation(scores):
         else:
             weaknesses.append("Far from your university")
 
-    # Internet
     if "internet" in scores:
         if scores["internet"] >= 80:
             strengths.append("Excellent internet speed")
@@ -59,8 +58,7 @@ def generate_explanation(scores):
         else:
             weaknesses.append("Internet speed is insufficient")
 
-  
-    # Room Type
+
     if "room_type" in scores:
         if scores["room_type"] == 100:
             strengths.append("Matches your preferred room type")
