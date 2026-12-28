@@ -18,7 +18,7 @@ body {
     #f9fafe;
 }
 
-/* ===== Top Bar ===== */
+/* ===== Top Bar (Booking Status Page) ===== */
 .top-bar {
   background-color: #ffffff;
   border-bottom: 1px solid #eef2f6;
@@ -69,7 +69,7 @@ body {
   color: #312e81;
 }
 
-/* ===== Main Section & Card ===== */
+/* ===== Main Section & Card (Booking Status Page) ===== */
 .page {
   flex: 1;
   display: flex;
@@ -160,7 +160,7 @@ body {
   line-height: 1.35;
 }
 
-/* ===== Info Box ===== */
+/* ===== Info Box (Booking Status Page) ===== */
 .info-box {
   background-color: #f1f3fe;
   border: 1px solid #e0e7ff;
@@ -191,7 +191,7 @@ body {
   line-height: 1.55;
 }
 
-/* ===== Buttons ===== */
+/* ===== Buttons (Booking Status Page) ===== */
 .action-buttons {
   display: flex;
   align-items: center;
@@ -259,7 +259,7 @@ body {
   display: none;
 }
 
-/* ===== Cancel Confirmation Modal ===== */
+/* ===== Shared Modals ===== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -277,7 +277,7 @@ body {
 
 .modal-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   background-color: #ffffff;
   border-radius: 18px;
   padding: 28px 26px 24px;
@@ -295,7 +295,40 @@ body {
   font-size: 13.5px;
   color: #475569;
   line-height: 1.6;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+.modal-textarea {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #0f172a;
+  background-color: #f8fafc;
+  resize: vertical;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.modal-textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.modal-error {
+  font-size: 12.5px;
+  color: #dc2626;
+  margin-top: -4px;
+  margin-bottom: 14px !important;
+}
+
+.modal-error[hidden] {
+  display: none;
 }
 
 .modal-actions {
@@ -307,7 +340,8 @@ body {
 }
 
 .btn-keep,
-.btn-confirm-cancel {
+.btn-confirm-cancel,
+.btn-modal-primary {
   padding: 10px 16px;
   border-radius: 10px;
   font-family: inherit;
@@ -337,7 +371,17 @@ body {
   background-color: #b91c1c;
 }
 
-/* ===== Footer ===== */
+.btn-modal-primary {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-modal-primary:hover {
+  background-color: #4338ca;
+}
+
+/* ===== Shared Footer ===== */
 .footer {
   background-color: #0b1120;
   color: #cbd5e1;
@@ -401,7 +445,443 @@ body {
   font-size: 13.5px;
 }
 
+/* ===================================================
+   My Bookings Page (booking-student.html / body.page2)
+   =================================================== */
+body.page2 {
+  background: radial-gradient(
+      circle at 50% 15%,
+      rgba(99, 102, 241, 0.04) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
+    #fbfcfe;
+}
+
+.page2 .navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eef2f6;
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.page2 .logo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.page2 .logo a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: #4f46e5;
+  border-radius: 10px;
+  padding: 4px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.page2 .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.page2 .nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.page2 .nav-links a {
+  text-decoration: none;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.page2 .nav-links a:hover,
+.page2 .nav-links a.active {
+  color: #4f46e5;
+}
+
+.page2 .nav-actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.page2 .nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #4f46e5;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page2 .nav-icon-btn:hover {
+  background-color: #eef2ff;
+  color: #3730a3;
+}
+
+/* ===== Page Content ===== */
+.page2 .bookings-page {
+  flex: 1;
+  width: 100%;
+  padding: 44px 20px 80px;
+}
+
+.page2 .bookings-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.page2 .bookings-header {
+  margin-bottom: 24px;
+}
+
+.page2 .breadcrumb {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #4f46e5;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.page2 .bookings-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0b1120;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.page2 .page-subtitle {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* ===== Toast Banner ===== */
+.page2 .toast-banner {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.page2 .toast-banner.is-info {
+  background-color: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+
+.page2 .toast-banner.is-danger {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.page2 .toast-banner[hidden] {
+  display: none;
+}
+
+/* ===== Active Booking Card ===== */
+.page2 .booking-card,
+.page2 .history-card {
+  background-color: #ffffff;
+  border: 1px solid #e5ebf3;
+  border-radius: 18px;
+  padding: 28px 30px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.025);
+}
+
+.page2 .booking-card {
+  margin-bottom: 20px;
+}
+
+.page2 .booking-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.page2 .badge-confirmed {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #d1fae5;
+  color: #065f46;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page2 .badge-confirmed.is-cancelled {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.page2 .booking-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #4f46e5;
+  text-transform: uppercase;
+}
+
+.page2 .booking-eyebrow.is-cancelled {
+  color: #b91c1c;
+}
+
+.page2 .booking-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0b1120;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+}
+
+.page2 .booking-meta {
+  font-size: 13.5px;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.page2 .details-grid {
+  margin-bottom: 16px;
+}
+
+.page2 .detail-box {
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+
+/* ===== Simulated Payment Box ===== */
+.page2 .payment-box {
+  background-color: #f1f3fe;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.page2 .payment-box.is-cancelled {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.page2 .payment-box h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4338ca;
+  margin-bottom: 4px;
+}
+
+.page2 .payment-box.is-cancelled h3 {
+  color: #b91c1c;
+}
+
+.page2 .payment-box p {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ===== Action Buttons ===== */
+.page2 .booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page2 .btn-soft-indigo,
+.page2 .btn-soft-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.15s ease;
+}
+
+.page2 .btn-soft-indigo {
+  background-color: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #e0e7ff;
+}
+
+.page2 .btn-soft-indigo:hover:not(:disabled) {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.page2 .btn-soft-indigo:disabled,
+.page2 .btn-soft-indigo.is-rated {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+  cursor: default;
+}
+
+.page2 .btn-soft-danger {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fee2e2;
+}
+
+.page2 .btn-soft-danger:hover {
+  background-color: #fee2e2;
+  border-color: #fecaca;
+}
+
+.page2 .btn-soft-indigo:active:not(:disabled),
+.page2 .btn-soft-danger:active {
+  transform: translateY(1px);
+}
+
+.page2 .btn-sm {
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+.page2 .btn-soft-indigo[hidden],
+.page2 .btn-soft-danger[hidden] {
+  display: none;
+}
+
+/* ===== Booking History Card ===== */
+.page2 .history-card {
+  padding: 24px 30px;
+}
+
+.page2 .history-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0b1120;
+  margin-bottom: 16px;
+}
+
+.page2 .history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page2 .history-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.page2 .history-info p {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.page2 .history-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ===== Star Rating (Rate Stay Modal) ===== */
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.star-btn {
+  border: none;
+  background: transparent;
+  padding: 2px;
+  font-size: 30px;
+  line-height: 1;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-btn.is-active,
+.star-btn:hover {
+  color: #f59e0b;
+  transform: scale(1.08);
+}
+
 /* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .page2 .navbar {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .page2 .logo,
+  .page2 .nav-actions {
+    flex: 0 0 auto;
+  }
+
+  .page2 .nav-links {
+    gap: 14px;
+  }
+
+  .page2 .nav-links a {
+    font-size: 13px;
+  }
+
+  .page2 .nav-actions {
+    gap: 6px;
+  }
+
+  .page2 .bookings-page {
+    padding: 32px 16px 60px;
+  }
+
+  .page2 .bookings-header h1 {
+    font-size: 28px;
+  }
+}
+
 @media (max-width: 680px) {
   .top-bar {
     padding: 0 20px;
@@ -430,6 +910,26 @@ body {
   }
 
   .action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page2 .booking-card,
+  .page2 .history-card {
+    padding: 22px 20px;
+  }
+
+  .page2 .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page2 .history-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page2 .booking-actions {
     flex-direction: column;
     align-items: stretch;
   }
