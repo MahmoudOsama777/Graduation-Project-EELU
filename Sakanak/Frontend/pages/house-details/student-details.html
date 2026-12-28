@@ -1,235 +1,437 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sakank - Student Booking</title>
+    <title>Property Details | Sakanak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../../css/student-details/style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-    />
   </head>
+
   <body>
-    <div class="navbar">
+    <!-- Navbar -->
+    <header class="navbar">
       <div class="logo">
-        <img src="../../assets/images/logo.png" alt="logo" />
+        <a href="../../../../index.html" aria-label="Sakanak home">
+          <img src="../../assets/images/logo.png" alt="Sakanak logo" />
+        </a>
       </div>
 
       <ul class="nav-links">
-        <li>
-          <a href="../../../../index.html">Home</a>
-        </li>
-
-        <li>
-          <a href="../../booking-student/booking-student.html">Booking</a>
-        </li>
-
-        <li>
-          <a href="../../dashbord/explore.html">Explore</a>
-        </li>
-
-        <li>
-          <a href="../../about/about.html">About Us</a>
-        </li>
+        <li><a href="../../../../index.html">Home</a></li>
+        <li><a href="../booking-student/booking-student.html">Booking</a></li>
+        <li><a href="../dashbord/explore.html">Explore</a></li>
+        <li><a href="../about/about.html">About Us</a></li>
       </ul>
 
-      <div class="notification">
-        <i class="fa-solid fa-bell"></i>
+      <div class="nav-right">
+        <a href="../dashbord/explore.html" class="back-link">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to all properties</span>
+        </a>
       </div>
+    </header>
 
-      <div class="user">
-        <i class="fa-solid fa-user"></i>
-      </div>
-    </div>
-
+    <!-- Main Content -->
     <main class="details-container">
-      <div class="top-section">
-        <div class="images-section">
-          <img
-            src="../../assets/images/small-room.png"
-            alt="Room View"
-            class="small-img"
-          />
+      <!-- Feedback Toast Banner -->
+      <div
+        class="toast-banner"
+        id="pageToast"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
 
-          <div class="main-img-container">
-            <img
-              src="../../assets/images/main-room.png"
-              alt="Main Room"
-              class="main-img"
-            />
-            <div class="ai-advisor">
-              <span class="ai-badge">AI housing advisor</span>
-              <p>
-                This housing matches 95% of your preferences! It fits your
-                budget (under EGP 3,500), offers fast internet for Engineering
-                studies, and is within walking distance of campus—no transport
-                needed.
-              </p>
-            </div>
+      <!-- Header Row: Price + Title -->
+      <section class="header-row" aria-label="Property overview">
+        <div class="price-box">
+          <span class="price-label">Monthly rent:</span>
+          <div class="price-value-row">
+            <span class="price-unit">EGP / month</span>
+            <strong class="price-amount">3,200</strong>
           </div>
         </div>
 
-        <div class="info-section">
-          <div class="price-box">
-            <p>Monthly rent:</p>
-            <h2>EGP / month <span class="price">3,200</span></h2>
+        <div class="title-section">
+          <div class="tags">
+            <span class="tag tag-dark">♂ Male students</span>
+            <span class="tag tag-green">Available (2 spots left)</span>
           </div>
+          <h1>Premium apartment by the faculty complex</h1>
+          <p class="location">
+            <span>from Cairo University (10-minute walk)</span>
+            <span class="loc-sep" aria-hidden="true">•</span>
+            <span>0.8 km</span>
+            <span class="loc-sep" aria-hidden="true">•</span>
+            <span>📍 Dokki, Giza</span>
+          </p>
+        </div>
+      </section>
 
-          <div class="title-section">
-            <div class="tags">
-              <span class="tag dark">Male students</span>
-              <span class="tag green">Available (2 spots left)</span>
-            </div>
-            <h1>Premium apartment by the faculty complex</h1>
+      <!-- Media Row -->
+      <section class="media-grid" aria-label="Property photos">
+        <button
+          type="button"
+          class="small-img-btn"
+          id="swapPhotoBtn"
+          aria-label="Swap preview photo with main photo"
+          title="Click to preview larger"
+        >
+          <img
+            src="../../assets/images/small-room.png"
+            alt="Secondary room view"
+            class="small-img"
+            id="smallRoomImg"
+          />
+        </button>
 
-            <p class="location">
-              <span>from Cairo University (10-minute walk)</span>
-              <span class="location-details">
-                <span>0.8 km</span>
-                <span style="margin-left: 10px">Dokki, Giza</span>
-              </span>
+        <div class="main-img-container">
+          <img
+            src="../../assets/images/main-room.png"
+            alt="Main room view of Premium apartment by the faculty complex"
+            class="main-img"
+            id="mainRoomImg"
+          />
+          <div class="ai-advisor">
+            <span class="ai-badge">AI housing recommendation</span>
+            <p>
+              Fits your 3,500 EGP budget, is 0.8 km from Cairo University and
+              has 100 Mbps internet. Two places are currently available.
             </p>
           </div>
         </div>
+      </section>
 
-        <div class="booking-sidebar" id="bookingSidebar">
-          <h3>Request housing booking</h3>
-          <p class="spots-note">
-            Your spot is held immediately; status changes to Pending
-          </p>
+      <!-- Content Grid: Left Sidebar + Right Details -->
+      <div class="content-grid">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+          <form
+            class="side-card booking-card"
+            id="bookingForm"
+            novalidate
+          >
+            <h2>Request a place</h2>
+            <p class="card-note">
+              We'll check availability for your dates before reserving your
+              place. You can have one active booking at a time.
+            </p>
 
-          <label for="startDate">Rental start date *</label>
-          <input type="date" id="startDate" class="date-input" />
-
-          <label for="rentalPeriod">Rental period (1-9 full months) *</label>
-          <select id="rentalPeriod" class="date-input">
-            <option value="1">1 full month</option>
-            <option value="2">2 full months</option>
-            <option value="3" selected>3 full months (3 × monthly rent)</option>
-          </select>
-
-          <div class="price-calc">
-            <div>
-              <span>Monthly rent:</span>
-              <span class="free-text">Free — EGP 0</span>
+            <div class="field-group">
+              <label for="roomPlace">Room and place</label>
+              <select id="roomPlace" class="field-control">
+                <option value="Room 2 · Place B" selected>
+                  Room 2 · Place B
+                </option>
+                <option value="Room 2 · Place A">Room 2 · Place A</option>
+              </select>
             </div>
-            <div style="text-align: right">
-              <span>3,200 EGP</span>
-              <span>Service & insurance fees</span>
+
+            <div class="field-group">
+              <label for="startDate">Rental start date</label>
+              <input
+                type="date"
+                id="startDate"
+                class="field-control"
+                value="2026-09-01"
+                required
+              />
             </div>
-          </div>
 
-          <button class="submit-btn" id="submitBooking">
-            Confirm & submit booking request
-          </button>
-          <p class="policy-note">
-            After owner approval, you have 48 hours to complete the simulated
-            payment and confirm your booking.
-          </p>
-        </div>
-      </div>
-
-      <div class="specs-container">
-        <h3>Housing & property specifications</h3>
-        <div class="specs-grid">
-          <div class="spec-item">
-            <span class="spec-label">Internet speed</span>
-            <span class="spec-value">100 Mbps</span>
-          </div>
-          <div class="spec-item highlight-spec">
-            <span class="spec-label">Automatic bed capacity</span>
-            <span class="spec-value">6 students (3 rooms × 2)</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Students</span>
-            <span class="spec-value">2 students (Double)</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Number of rooms</span>
-            <span class="spec-value">3 rooms</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Transport</span>
-            <span class="spec-value">Metro / bus</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Campus distance</span>
-            <span class="spec-value">0.8 km</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Elevator available</span>
-            <span class="spec-value">Yes (available)</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Floor</span>
-            <span class="spec-value">Floor 3</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="description-container">
-        <h3>Housing & amenities description</h3>
-        <p>
-          A modern, fully furnished apartment for university students. Includes
-          a desk per student, air conditioning in every room, a fully equipped
-          kitchen (fridge, washing machine, natural gas), and a water heater.
-          Quiet and ideal for studying.
-        </p>
-      </div>
-
-      <div class="residents-container">
-        <div class="residents-header">
-          <h3>Current residents</h3>
-          <span class="spots-left">4 residents (2 spots left)</span>
-        </div>
-        <p class="privacy-note">
-          For privacy, only faculty, university, and governorate are shared with
-          students living together:
-        </p>
-
-        <div class="resident-cards">
-          <div class="resident-card">
-            <div class="resident-info">
-              <h4>Karim Ahmed</h4>
-              <p>Computer Science • Cairo University (from Giza)</p>
+            <div class="field-group">
+              <label for="rentalPeriod">Rental duration · 1–9 whole months</label>
+              <select id="rentalPeriod" class="field-control">
+                <option value="1">1 month</option>
+                <option value="2">2 months</option>
+                <option value="3" selected>3 months</option>
+                <option value="4">4 months</option>
+                <option value="5">5 months</option>
+                <option value="6">6 months</option>
+                <option value="7">7 months</option>
+                <option value="8">8 months</option>
+                <option value="9">9 months</option>
+              </select>
             </div>
-            <div class="resident-avatar">KA</div>
-          </div>
-          <div class="resident-card">
-            <div class="resident-info">
-              <h4>Mostafa Ali</h4>
-              <p>Engineering • Cairo University (from Alexandria)</p>
-            </div>
-            <div class="resident-avatar">MA</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="landlord-section">
-        <div class="rating">
-          <span class="stars">⭐⭐⭐⭐⭐</span>
-          <span class="score">4.8/5.0</span>
-          <p>12 former-student reviews</p>
-        </div>
-        <div class="landlord-info">
-          <div class="landlord-details">
-            <span class="verified">✓ Verified Landlord</span>
-            <h4>Ahmed Mahmoud El Sayed</h4>
-            <p>Phone: 01012345678</p>
-          </div>
-          <div class="landlord-avatar">AM</div>
+            <div class="rent-summary" aria-live="polite">
+              <span class="rent-formula" id="rentFormula"
+                >3,200 EGP / month × 3 months</span
+              >
+              <strong class="rent-total" id="totalRent"
+                >Total rent: 9,600 EGP</strong
+              >
+            </div>
+
+            <p class="form-error" id="bookingError" role="alert" hidden></p>
+
+            <button type="submit" class="submit-btn" id="submitBooking">
+              Submit booking request
+            </button>
+
+            <p class="policy-note">
+              Submitting reserves the place as Pending. After acceptance, you
+              have 48 hours to complete the simulated payment.
+            </p>
+          </form>
+
+          <section class="side-card concerns-card" aria-labelledby="concernsTitle">
+            <h2 id="concernsTitle">Questions or concerns?</h2>
+            <p class="card-note">
+              Chat in Sakanak. Chat contact details are shared only after
+              confirmation.
+            </p>
+            <div class="concerns-actions">
+              <button type="button" class="btn-soft-indigo" id="messageBtn">
+                Message landlord
+              </button>
+              <button type="button" class="btn-soft-danger" id="reportBtn">
+                Report listing
+              </button>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right Column -->
+        <div class="main-column">
+          <!-- Specifications -->
+          <section class="info-card" aria-labelledby="specsTitle">
+            <h3 id="specsTitle">Housing &amp; property specifications</h3>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Internet speed</span>
+                <span class="spec-value">100 Mbps 🚀</span>
+              </div>
+              <div class="spec-item highlight-spec">
+                <span class="spec-label">Automatic total capacity</span>
+                <span class="spec-value">6 students (3 rooms × 2)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Students per room</span>
+                <span class="spec-value">2 students (Double)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Number of rooms</span>
+                <span class="spec-value">3 rooms</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Transport</span>
+                <span class="spec-value">Metro / bus</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Campus distance</span>
+                <span class="spec-value">0.8 km</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Elevator available</span>
+                <span class="spec-value">Yes (available)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Floor</span>
+                <span class="spec-value">Floor 3</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Description -->
+          <section class="info-card" aria-labelledby="descTitle">
+            <h3 id="descTitle">Housing &amp; amenities description</h3>
+            <p class="body-text">
+              A modern, fully furnished apartment for university students.
+              Includes a desk per student, air conditioning in every room, a
+              fully equipped kitchen (fridge, washing machine, natural gas), and
+              a water heater. Quiet and ideal for studying.
+            </p>
+          </section>
+
+          <!-- Current Residents -->
+          <section class="info-card" aria-labelledby="residentsTitle">
+            <div class="residents-header">
+              <span class="spots-pill">4 residents (2 spots left)</span>
+              <h3 id="residentsTitle">Current residents</h3>
+            </div>
+            <p class="body-text muted-text">
+              Students who live here can view permitted roommate information
+              from their own profile.
+            </p>
+          </section>
+
+          <!-- Landlord -->
+          <section class="info-card landlord-card" aria-label="Landlord information">
+            <div class="landlord-rating">
+              <div class="rating-line">
+                <span class="star-icon" aria-hidden="true">★</span>
+                <strong>4.8 / 5.0</strong>
+              </div>
+              <p>12 former-student reviews</p>
+            </div>
+
+            <div class="landlord-info">
+              <div class="landlord-details">
+                <div class="landlord-name-row">
+                  <span class="verified-pill">✓ Verified Landlord</span>
+                  <h4>Ahmed Mahmoud</h4>
+                </div>
+                <button
+                  type="button"
+                  class="profile-link-btn"
+                  id="landlordProfileBtn"
+                >
+                  View public landlord profile
+                </button>
+              </div>
+              <div class="landlord-avatar" aria-hidden="true">AM</div>
+            </div>
+          </section>
         </div>
       </div>
     </main>
 
+    <!-- Booking Success Modal -->
+    <div
+      class="modal-overlay"
+      id="bookingSuccessModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bookingSuccessTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <span class="modal-badge-success">Pending approval</span>
+        <h2 id="bookingSuccessTitle">Booking request sent</h2>
+        <p id="confirmSummary"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-keep" id="closeSuccessModalBtn">
+            Stay on page
+          </button>
+          <a
+            href="../booking-student/booking-student-status.html"
+            class="btn-modal-primary link-btn"
+          >
+            Track booking status
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Landlord Modal -->
+    <div
+      class="modal-overlay"
+      id="messageModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="messageModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="messageModalTitle">Message Ahmed Mahmoud</h2>
+        <p>
+          Ask a question about
+          <strong>Premium apartment by the faculty complex</strong>. Personal
+          contact details are shared after booking confirmation.
+        </p>
+        <form id="messageForm" novalidate>
+          <textarea
+            id="messageInput"
+            class="modal-textarea"
+            rows="4"
+            placeholder="Write your message here..."
+            required
+          ></textarea>
+          <p class="form-error" id="messageError" role="alert" hidden></p>
+          <div class="modal-actions">
+            <button type="button" class="btn-keep" id="closeMessageModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-modal-primary">
+              Send message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Report Listing Modal -->
+    <div
+      class="modal-overlay"
+      id="reportModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reportModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="reportModalTitle">Report this listing</h2>
+        <p>Help us keep Sakanak safe. Tell us what looks wrong.</p>
+        <form id="reportForm" novalidate>
+          <div class="field-group">
+            <label for="reportReason">Reason</label>
+            <select id="reportReason" class="field-control" required>
+              <option value="">Select a reason</option>
+              <option value="inaccurate">Inaccurate listing information</option>
+              <option value="price">Misleading rent or fees</option>
+              <option value="unavailable">Property is no longer available</option>
+              <option value="suspicious">Suspicious account or behavior</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <textarea
+            id="reportDetails"
+            class="modal-textarea"
+            rows="3"
+            placeholder="Add extra details (optional)..."
+          ></textarea>
+          <p class="form-error" id="reportError" role="alert" hidden></p>
+          <div class="modal-actions">
+            <button type="button" class="btn-keep" id="closeReportModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-modal-danger">
+              Submit report
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Landlord Profile Modal -->
+    <div
+      class="modal-overlay"
+      id="landlordModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="landlordModalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="modal-landlord-head">
+          <div class="landlord-avatar" aria-hidden="true">AM</div>
+          <div>
+            <h2 id="landlordModalTitle">Ahmed Mahmoud</h2>
+            <span class="verified-pill">✓ Verified Landlord</span>
+          </div>
+        </div>
+        <p>
+          Rated <strong>4.8 / 5.0</strong> across <strong>12</strong>
+          former-student reviews. Phone number and direct contact details are
+          shared only after your booking is confirmed.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-primary" id="closeLandlordModalBtn">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="footer" dir="ltr" lang="en">
       <div class="footer__container">
-        <!-- About -->
         <div class="footer__col">
           <h3 class="footer__title">Sakanak</h3>
           <p class="footer__desc">
@@ -238,22 +440,22 @@
           </p>
         </div>
 
-        <!-- Navigation -->
         <div class="footer__col">
           <h4 class="footer__heading">Navigation</h4>
           <ul class="footer__list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#rooms">Rooms &amp; Rates</a></li>
-            <li><a href="#facilities">Facilities</a></li>
-            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="../../../../index.html">Home</a></li>
+            <li><a href="../booking-student/booking-student.html">Booking</a></li>
+            <li>
+              <a href="../booking-student/booking-student.html">My bookings</a>
+            </li>
+            <li><a href="../dashbord/explore.html">Explore</a></li>
           </ul>
         </div>
 
-        <!-- Information -->
         <div class="footer__col">
           <h4 class="footer__heading">Information</h4>
           <ul class="footer__list">
-            <li><a href="#about">About Us</a></li>
+            <li><a href="../about/about.html">About Us</a></li>
             <li><a href="#rules">Housing Rules</a></li>
             <li><a href="#faq">FAQs</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>
