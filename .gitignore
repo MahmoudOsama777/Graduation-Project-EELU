@@ -8,3 +8,7 @@ Upcoming Features.txt
 
 **/appsettings.Development.json
 **/secrets.json
+
+__pycache__/
+*.pyc
+.env
